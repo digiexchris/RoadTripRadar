@@ -1,1 +1,1 @@
-Paranda, et kompassi nupp ei lukusta kaarti põhjasuunaga üles, kui kasutaja kaarti liigutab
+Parandus olukorrale, kus kompassi nupp ei lukustanud kaarti põhjasuunaga üles, kui kasutaja kaarti liigutas
