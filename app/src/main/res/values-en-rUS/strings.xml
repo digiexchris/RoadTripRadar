@@ -301,7 +301,6 @@
     <string name="wind_unit_kn">kn</string>
     <!-- Label below the weather widget wind arrow (phone + Android Auto) -->
     <string name="wind_label">Wind</string>
-
     <!-- 16-point compass directions (wind-from direction on the car weather pane) -->
     <string name="compass_n">N</string>
     <string name="compass_nne">NNE</string>
@@ -416,7 +415,6 @@
     <string name="theme_import_error_missing_layers">Style is missing the required \'layers\' field.</string>
     <string name="theme_import_error_missing_sources">Style is missing the required \'sources\' field.</string>
     <string name="theme_import_error_generic">Import failed.</string>
-
     <!-- Android Auto (car) UI -->
     <string name="car_home_title">RoadTripRadar</string>
     <string name="car_action_play">Play</string>
@@ -425,7 +423,6 @@
     <string name="car_action_pois">Places</string>
     <string name="car_action_menu">Menu</string>
     <string name="car_action_recenter">Recenter</string>
-
     <string name="car_poi_title">Places</string>
     <string name="car_poi_utilities_title">Places · More</string>
     <string name="car_poi_status">Status</string>
@@ -438,7 +435,6 @@
     <string name="car_poi_ready">Ready (%1$d found)</string>
     <string name="car_poi_no_map">Open the map on your phone first</string>
     <string name="car_poi_idle">Idle (%1$d found)</string>
-
     <string name="car_search_title">Search</string>
     <string name="car_search_hint">Search for a place</string>
     <string name="car_search_no_results">No results</string>
@@ -446,7 +442,6 @@
     <string name="car_search_add_before_active">Add before active</string>
     <string name="car_search_add_end">Add to end</string>
     <string name="car_search_replace_active">Replace active</string>
-
     <string name="car_settings_title">Settings</string>
     <string name="car_settings_metric">Metric units</string>
     <string name="car_settings_wind_unit">Wind unit</string>
