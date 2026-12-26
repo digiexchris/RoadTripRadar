@@ -8,7 +8,7 @@ import androidx.car.app.model.ItemList
 import androidx.car.app.model.ListTemplate
 import androidx.car.app.model.Row
 import ca.voiditswarranty.roadtripradar.R
-import ca.voiditswarranty.roadtripradar.car.CarViewModelHolder
+import ca.voiditswarranty.roadtripradar.viewmodel.MapViewModelHolder
 
 /**
  * The menu hub: a lean two-row list — **Places** and **Settings**.
@@ -28,7 +28,7 @@ import ca.voiditswarranty.roadtripradar.car.CarViewModelHolder
  */
 class HomeScreen(carContext: CarContext) : BaseCarScreen(
     carContext,
-    CarViewModelHolder.ensureInitialized(carContext.applicationContext),
+    MapViewModelHolder.ensureInitialized(carContext.applicationContext),
 ) {
 
     override fun buildTemplate(): ListTemplate =

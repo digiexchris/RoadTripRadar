@@ -20,7 +20,7 @@ import org.robolectric.annotation.Config
  * and was invisible to anything outside the composable.
  *
  * The VM is constructed directly (not via `MapViewModelFactory`) to avoid the
- * process-wide `CarViewModelHolder` singleton leaking state between tests —
+ * process-wide `MapViewModelHolder` singleton leaking state between tests —
  * same pattern as `MapStyleSwitchingTest`.
  */
 @RunWith(RobolectricTestRunner::class)

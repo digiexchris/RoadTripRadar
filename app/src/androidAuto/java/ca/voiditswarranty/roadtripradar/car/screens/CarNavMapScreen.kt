@@ -9,7 +9,7 @@ import androidx.car.app.navigation.model.NavigationTemplate
 import androidx.core.graphics.drawable.IconCompat
 import ca.voiditswarranty.roadtripradar.R
 import ca.voiditswarranty.roadtripradar.car.CarMapRenderer
-import ca.voiditswarranty.roadtripradar.car.CarViewModelHolder
+import ca.voiditswarranty.roadtripradar.viewmodel.MapViewModelHolder
 import ca.voiditswarranty.roadtripradar.model.WeatherMode
 
 /**
@@ -23,7 +23,7 @@ import ca.voiditswarranty.roadtripradar.model.WeatherMode
  */
 class CarNavMapScreen(carContext: CarContext) : BaseCarScreen(
     carContext,
-    CarViewModelHolder.ensureInitialized(carContext.applicationContext),
+    MapViewModelHolder.ensureInitialized(carContext.applicationContext),
 ) {
     private val renderer = CarMapRenderer(carContext, lifecycle)
 

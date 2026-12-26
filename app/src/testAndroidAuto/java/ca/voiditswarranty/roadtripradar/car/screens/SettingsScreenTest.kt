@@ -7,7 +7,7 @@ import androidx.car.app.model.Toggle
 import androidx.car.app.testing.TestCarContext
 import androidx.test.core.app.ApplicationProvider
 import ca.voiditswarranty.roadtripradar.R
-import ca.voiditswarranty.roadtripradar.car.CarViewModelHolder
+import ca.voiditswarranty.roadtripradar.viewmodel.MapViewModelHolder
 import ca.voiditswarranty.roadtripradar.model.MapStyle
 import ca.voiditswarranty.roadtripradar.model.PrefsDefaults
 import ca.voiditswarranty.roadtripradar.model.TemperatureUnit
@@ -51,7 +51,7 @@ class SettingsScreenTest {
 
     private val context get() = ApplicationProvider.getApplicationContext<android.content.Context>()
 
-    private fun vm() = CarViewModelHolder.ensureInitialized(context)
+    private fun vm() = MapViewModelHolder.ensureInitialized(context)
 
     private fun buildScreen(): ListTemplate {
         val carContext = TestCarContext.createCarContext(context)

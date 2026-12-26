@@ -8,7 +8,7 @@ import androidx.car.app.model.ListTemplate
 import androidx.car.app.model.ParkedOnlyOnClickListener
 import androidx.car.app.model.Row
 import ca.voiditswarranty.roadtripradar.R
-import ca.voiditswarranty.roadtripradar.car.CarViewModelHolder
+import ca.voiditswarranty.roadtripradar.viewmodel.MapViewModelHolder
 
 /**
  * POI-pipeline utilities, reached from [PoiScreen]'s "More" end-header action. A [ListTemplate]
@@ -32,7 +32,7 @@ import ca.voiditswarranty.roadtripradar.car.CarViewModelHolder
  */
 class PoiUtilitiesScreen(carContext: CarContext) : BaseCarScreen(
     carContext,
-    CarViewModelHolder.ensureInitialized(carContext.applicationContext),
+    MapViewModelHolder.ensureInitialized(carContext.applicationContext),
 ) {
 
     override fun buildTemplate(): ListTemplate {

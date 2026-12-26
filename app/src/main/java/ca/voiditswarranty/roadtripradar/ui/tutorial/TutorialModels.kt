@@ -1,6 +1,7 @@
 package ca.voiditswarranty.roadtripradar.ui.tutorial
 
 import androidx.annotation.StringRes
+import ca.voiditswarranty.roadtripradar.BuildConfig
 import ca.voiditswarranty.roadtripradar.R
 
 /**
@@ -62,6 +63,7 @@ object TutorialAnchors {
     const val MAP_SETTING_CENTER_OFFSET_LANDSCAPE = "map_setting_center_offset_landscape"
     const val MAP_SETTING_CENTER_OFFSET_CAR = "map_setting_center_offset_car"
     const val MAP_SETTING_POI_OPACITY = "map_setting_poi_opacity"
+    const val MAP_SETTING_RING_OPACITY = "map_setting_ring_opacity"
     const val MAP_SETTING_AUTO_ADVANCE_TOGGLE = "map_setting_auto_advance_toggle"
     const val MAP_SETTING_AUTO_ADVANCE_THRESHOLD = "map_setting_auto_advance_threshold"
 
@@ -189,7 +191,7 @@ val ROUTE_EDITOR_TUTORIAL_STEPS: List<TutorialStep> = listOf(
     ),
 )
 
-val MAP_SETTINGS_TUTORIAL_STEPS: List<TutorialStep> = listOf(
+val MAP_SETTINGS_TUTORIAL_STEPS: List<TutorialStep> = listOfNotNull(
     TutorialStep(
         anchorId = TutorialAnchors.MAP_SETTING_THEME,
         titleRes = R.string.tutorial_map_setting_theme_title,
@@ -210,15 +212,25 @@ val MAP_SETTINGS_TUTORIAL_STEPS: List<TutorialStep> = listOf(
         titleRes = R.string.tutorial_map_setting_center_offset_landscape_title,
         bodyRes = R.string.tutorial_map_setting_center_offset_landscape_body,
     ),
-    TutorialStep(
-        anchorId = TutorialAnchors.MAP_SETTING_CENTER_OFFSET_CAR,
-        titleRes = R.string.tutorial_map_setting_center_offset_car_title,
-        bodyRes = R.string.tutorial_map_setting_center_offset_car_body,
-    ),
+    // Android Auto only; the setting is hidden when it's built out.
+    if (BuildConfig.ANDROID_AUTO) {
+        TutorialStep(
+            anchorId = TutorialAnchors.MAP_SETTING_CENTER_OFFSET_CAR,
+            titleRes = R.string.tutorial_map_setting_center_offset_car_title,
+            bodyRes = R.string.tutorial_map_setting_center_offset_car_body,
+        )
+    } else {
+        null
+    },
     TutorialStep(
         anchorId = TutorialAnchors.MAP_SETTING_POI_OPACITY,
         titleRes = R.string.tutorial_map_setting_poi_opacity_title,
         bodyRes = R.string.tutorial_map_setting_poi_opacity_body,
+    ),
+    TutorialStep(
+        anchorId = TutorialAnchors.MAP_SETTING_RING_OPACITY,
+        titleRes = R.string.tutorial_map_setting_ring_opacity_title,
+        bodyRes = R.string.tutorial_map_setting_ring_opacity_body,
     ),
     TutorialStep(
         anchorId = TutorialAnchors.MAP_SETTING_AUTO_ADVANCE_TOGGLE,

@@ -199,6 +199,10 @@ class PreferencesRepository(
         get() = prefs.getFloat("poi_icon_opacity", PrefsDefaults.POI_ICON_OPACITY)
         set(value) = prefs.edit().putFloat("poi_icon_opacity", value).apply()
 
+    var ringOpacity: Float
+        get() = prefs.getFloat("ring_opacity", PrefsDefaults.RING_OPACITY)
+        set(value) = prefs.edit().putFloat("ring_opacity", value).apply()
+
     var keepScreenOn: Boolean
         get() = prefs.getBoolean("keep_screen_on", PrefsDefaults.KEEP_SCREEN_ON)
         set(value) = prefs.edit().putBoolean("keep_screen_on", value).apply()
@@ -302,6 +306,7 @@ class PreferencesRepository(
             .putString("wind_speed_unit", PrefsDefaults.WIND_SPEED_UNIT)
             .putString("temperature_unit", PrefsDefaults.TEMPERATURE_UNIT)
             .putFloat("poi_icon_opacity", PrefsDefaults.POI_ICON_OPACITY)
+            .putFloat("ring_opacity", PrefsDefaults.RING_OPACITY)
             .putBoolean("keep_screen_on", PrefsDefaults.KEEP_SCREEN_ON)
             .putBoolean("autostart_poi_loading_on_launch", PrefsDefaults.AUTOSTART_POI_LOADING_ON_LAUNCH)
             .putBoolean("use_gps", PrefsDefaults.USE_GPS)

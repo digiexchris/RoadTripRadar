@@ -10,7 +10,7 @@ import androidx.car.app.model.PaneTemplate
 import androidx.car.app.model.Row
 import androidx.car.app.model.SearchTemplate
 import ca.voiditswarranty.roadtripradar.R
-import ca.voiditswarranty.roadtripradar.car.CarViewModelHolder
+import ca.voiditswarranty.roadtripradar.viewmodel.MapViewModelHolder
 import ca.voiditswarranty.roadtripradar.data.InsertPosition
 import ca.voiditswarranty.roadtripradar.model.SearchResult
 import ca.voiditswarranty.roadtripradar.model.formatDistanceLabel
@@ -23,7 +23,7 @@ import ca.voiditswarranty.roadtripradar.model.formatDistanceLabel
  */
 class SearchScreen(carContext: CarContext) : BaseCarScreen(
     carContext,
-    CarViewModelHolder.ensureInitialized(carContext.applicationContext),
+    MapViewModelHolder.ensureInitialized(carContext.applicationContext),
 ) {
 
     override fun buildTemplate(): SearchTemplate {
@@ -68,7 +68,7 @@ class SearchResultDetailScreen(
     private val result: SearchResult,
 ) : BaseCarScreen(
     carContext,
-    CarViewModelHolder.ensureInitialized(carContext.applicationContext),
+    MapViewModelHolder.ensureInitialized(carContext.applicationContext),
 ) {
 
     override fun buildTemplate(): PaneTemplate {

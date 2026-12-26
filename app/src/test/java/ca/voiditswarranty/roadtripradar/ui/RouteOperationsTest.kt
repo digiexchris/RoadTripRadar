@@ -32,7 +32,7 @@ import org.robolectric.annotation.Config
  * assertions cover the title/empty-state, and per-waypoint coverage is asserted via VM state).
  *
  * The VM is constructed directly (not via `MapViewModelFactory`) to avoid the process-wide
- * `CarViewModelHolder` singleton leaking state between tests — same pattern as
+ * `MapViewModelHolder` singleton leaking state between tests — same pattern as
  * `MapStyleSwitchingTest`.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -44,7 +44,7 @@ class RouteOperationsTest {
 
     private val context get() = ApplicationProvider.getApplicationContext<android.content.Context>()
 
-    /** Fresh VM per test — bypasses the `CarViewModelHolder` singleton. */
+    /** Fresh VM per test — bypasses the `MapViewModelHolder` singleton. */
     private fun freshVm(): MapViewModel = MapViewModel(
         appContext = context,
         prefsRepo = PreferencesRepository(context),

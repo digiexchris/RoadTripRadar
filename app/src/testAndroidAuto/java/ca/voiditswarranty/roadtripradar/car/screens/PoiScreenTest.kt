@@ -7,7 +7,7 @@ import androidx.car.app.testing.TestCarContext
 import androidx.car.app.testing.TestScreenManager
 import androidx.test.core.app.ApplicationProvider
 import ca.voiditswarranty.roadtripradar.R
-import ca.voiditswarranty.roadtripradar.car.CarViewModelHolder
+import ca.voiditswarranty.roadtripradar.viewmodel.MapViewModelHolder
 import ca.voiditswarranty.roadtripradar.model.MAX_POI_CATEGORIES
 import ca.voiditswarranty.roadtripradar.model.POI_CATEGORIES
 import ca.voiditswarranty.roadtripradar.viewmodel.MapViewModel
@@ -48,7 +48,7 @@ class PoiScreenTest {
 
     private val context get() = ApplicationProvider.getApplicationContext<android.content.Context>()
 
-    private fun vm() = CarViewModelHolder.ensureInitialized(context)
+    private fun vm() = MapViewModelHolder.ensureInitialized(context)
 
     private fun buildScreen(): GridTemplate {
         val carContext = TestCarContext.createCarContext(context)

@@ -20,15 +20,23 @@ ALSA lib confmisc.c:160:(snd_config_get_card) Invalid field card
 ALSA lib pcm_usb_stream.c:481:(_snd_pcm_usb_stream_open) Invalid card 'card'
 ALSA lib confmisc.c:160:(snd_config_get_card) Invalid field card
 ALSA lib pcm_usb_stream.c:481:(_snd_pcm_usb_stream_open) Invalid card 'card'
+ALSA lib pcm_dsnoop.c:567:(snd_pcm_dsnoop_open) unable to open slave
+ALSA lib pcm_dmix.c:1000:(snd_pcm_dmix_open) unable to open slave
 ALSA lib pcm_dmix.c:1000:(snd_pcm_dmix_open) unable to open slave
 [W]: No configuration specified - using default values.
 [E]: Could not load configuration from '~/.android/headunit.ini'.
 BoringSSL is the SSL implementation used in the receiver-lib.
 Starting link. Requested protocol version: 1.7
-[I]: Connecting over ADB to localhost:5277...
+[I]: Connecting over ADB to 192.168.0.101:5277...
 [I]: [38;5;34mconnected.[0;00m
+Phone reported protocol version 1.7
+ssl state=TLS client read_server_hello -1
+ssl state=TLS client process_change_cipher_spec -1
+ssl state=SSL negotiation finished successfully 1
+SSL version=TLSv1.2 Cipher name=ECDHE-RSA-AES128-GCM-SHA256
+Verify returned: ok
 Android Auto - Desktop Head Unit
-  Build: 2022-03-30-438482292
-  Version: 2.0-linux
+  Build: 2022-12-15-495552137
+  Version: 2.1-linux
 
 

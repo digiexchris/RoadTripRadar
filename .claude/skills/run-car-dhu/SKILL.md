@@ -1,6 +1,6 @@
 ---
 name: run-car-dhu
-description: Test the RoadTripRadar car (Android Auto) surface on an emulator using the Desktop Head Unit (DHU). Use when the user asks to "test the car version," "run the DHU," "screenshot the car surface," or verify a CarAppService / Android Auto change on a head unit.
+description: Test the RoadTripRadar car (Android Auto) surface with the Desktop Head Unit (DHU), against a real phone (--phone) or an emulator. Use when the user asks to "test the car version," "run the DHU," "screenshot the car surface," or verify a CarAppService / Android Auto change on a head unit.
 ---
 
 # run-car-dhu
@@ -9,6 +9,53 @@ Drives the **Android Auto Desktop Head Unit (DHU)** against a `google_apis`
 emulator so the RoadTripRadar **car surface** (the `CarAppService` in
 `app/src/main/java/.../car/`) renders in a desktop window.
 
+> **Android Auto is built out by default (since 2026-12-26).** The car code
+> lives in `app/src/androidAuto/` (tests in `app/src/testAndroidAuto/`) and is
+> only compiled with `-Prtr.androidAuto=true` (or `./build.sh --android-auto`).
+> Without it the app has no CarAppService and never appears on a head unit.
+> Every Gradle command below needs that flag.
+
+## Real phone (Google's supported way — prefer this)
+
+Google only documents the DHU with a **physical phone** running Android Auto
+from Google Play. The emulator path below is an unofficial workaround (rooted
+image, Android Auto sideloaded from an APKMirror bundle that ages out every
+few months, and the Play Store won't update Android Auto on an emulator because
+emulators lack `android.hardware.usb.accessory`).
+
+```bash
+.claude/skills/run-car-dhu/run.sh --phone          # forward port 5277 + start the DHU window
+.claude/skills/run-car-dhu/run.sh --phone=192.168.1.50   # phone on the same network: no adb at all
+.claude/skills/run-car-dhu/run.sh --phone --stop   # close the DHU + remove the forward
+```
+
+`--phone=IP` points the DHU straight at `IP:5277` (DHU `--adb=HOST:PORT`).
+Validated 2026-12-26: Android Auto's head unit server accepts connections from
+the local network, so this needs no adb at all. `--phone` (adb forward over USB
+or wireless debugging) is the fallback when the phone isn't reachable by IP.
+
+On the phone, by hand (once): Android Auto settings → tap **Version and
+permission info** 10× → OK; then ⋮ → **Start head unit server** (repeat after
+the phone restarts). Install the app from Android Studio.
+
+**Phone mode never runs commands on the phone** apart from
+`adb -s <serial> forward tcp:5277 tcp:5277`, the access to Android Auto's head
+unit server. `adb devices` (a query to this computer's adb server) picks the
+phone; set `RCD_PHONE_SERIAL` when several are attached. No shell, install,
+settings or UI commands. Agents must not add any. The DHU clock shift below
+still applies.
+
+> **DHU clock shift (since 2026-12-26).** The DHU rejects the phone's
+> certificate as expired ("Verify returned: certificate has expired" in
+> `shots/dhu.log`, "Communication error 14" on the phone), on both the API 35 and
+> 36.1 images and with DHU 2.0 and 2.1. `run.sh` therefore runs the DHU with its
+> clock shifted back 365 days via an `LD_PRELOAD` shim (`fakeclock.c`, built into
+> `shots/fakeclock.so` on first use; needs gcc). Tune with
+> `DHU_CLOCK_OFFSET_DAYS` (0 disables). The emulator's clock is untouched.
+>
+> **Image: API 36.1 `google_apis`.** Sections below that say "API 35" describe the
+> same root/overlay path, which works unchanged on 36.1.
+>
 > **Heads up — this skill is set up for the API 35 / `google_apis`
 > (userdebug) / `-writable-system` overlayfs path that actually works on
 > this box.** The earlier "API 33 / Magisk / aa4mg" path documented in
@@ -56,12 +103,12 @@ signal.
   writes via overlayfs, `reboot`, `settings put`, UI taps) from ever
   hitting a real phone. Disconnect real devices before invoking it.
 - Android SDK at `/home/chris/Android/Sdk` with `platform-tools`, `emulator`,
-  `cmdline-tools/latest`, and **DHU 2.0** at
+  `cmdline-tools/latest`, and **DHU 2.1** (beta channel; DHU 2.0 fails with "Communication error 14" against AA 17.x) at
   `$ANDROID_HOME/extras/google/auto/desktop-head-unit`. Install with
-  `sdkmanager "extras;google;auto"`. On Debian you also need
+  `sdkmanager --channel=1 "extras;google;auto"`. On Debian you also need
   `apt install libc++1 libc++abi1` for DHU's runtime libs.
-- An AVD named `Medium_Phone` with the
-  `system-images;android-35;google_apis;x86_64` image. `google_apis`
+- An AVD on the
+  `system-images;android-36.1;google_apis;x86_64` image. `google_apis`
   (NOT `google_apis_playstore`) is required — the Play image is a
   production build and `adb root` is refused. `google_apis` is
   `userdebug` so root works without Magisk.
@@ -78,7 +125,7 @@ signal.
 - The RoadTripRadar debug APK installed on the emulator so the car surface
   appears in the AA app list:
   ```bash
-  ./gradlew :app:assembleDebug
+  ./gradlew -Prtr.androidAuto=true :app:assembleDebug
   $ANDROID_HOME/platform-tools/adb install -r app/build/outputs/apk/debug/app-debug.apk
   ```
 
@@ -86,7 +133,7 @@ signal.
 
 Run once after creating the AVD. Re-run any time (it's idempotent). To start
 from a truly clean slate, wipe the AVD manually first
-(`emulator -avd Medium_Phone -wipe-data` or the AVD manager) — `run.sh`
+(`~/Android/Sdk/emulator/emulator -avd RTR_Auto_API36 -wipe-data` or the AVD manager) — `run.sh`
 itself never passes `-wipe-data`, since that would wipe the real AA, the
 runtime-permission grants, and the role holder that the setup installs.
 
@@ -264,7 +311,7 @@ DISPLAY=${DISPLAY:-:0} xwd -root -silent | convert xwd:- shots/dhu-window.png
 The car surface has its own unit tests (Robolectric, `TestCarContext`):
 
 ```bash
-./gradlew :app:testDebugUnitTest --tests "ca.voiditswarranty.roadtripradar.car.*"
+./gradlew -Prtr.androidAuto=true :app:testDebugUnitTest --tests "ca.voiditswarranty.roadtripradar.car.*"
 ```
 
 The DHU is for visual/integration verification of the running car
@@ -280,9 +327,10 @@ surface.
 | AA app shows "Sign in with Google" instead of settings | Stub AA still active: real APK not installed, or the stub wasn't removed. Run `run.sh --setup --skip-emulator` (step 2 removes it). |
 | `adb install-multiple` → `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | The platform stub is still registered. Step 2 removes it + reboots; reboot the AVD and re-run `--setup`. |
 | `cmd role add-role-holder` → "Package does not qualify for the role" | AA isn't flagged SYSTEM. Step 5 (priv-app + reboot) must land first; confirm the AVD booted with `-writable-system`. |
-| `adb remount` → "Device must be bootloader unlocked" / verity still on | The AVD was NOT launched with `-writable-system`. Relaunch: `emulator -avd Medium_Phone -writable-system -no-snapshot`. |
-| `adb root` → "cannot run as root in production builds" | You used `google_apis_playstore`. Use `google_apis` (API 35, not Play). |
+| `adb remount` → "Device must be bootloader unlocked" / verity still on | The AVD was NOT launched with `-writable-system`. Relaunch: `~/Android/Sdk/emulator/emulator -avd RTR_Auto_API36 -writable-system -no-snapshot`. |
+| `adb root` → "cannot run as root in production builds" | You used `google_apis_playstore`. Use `google_apis` (API 36.1, not Play). |
 | The Version row doesn't surface a dialog after 10 taps | Dev mode is already on; a single tap re-surfaces the dialog. |
+| Phone says Android Auto must be updated from Google Play (log: `gearheadUpToDate=false`) | The saved `.apkm` has become too old. Download the newest x86_64 Android Auto `.apkm` from APKMirror into the skill dir and re-run `--setup`; it installs the newest bundle and upgrades the phone. |
 | `pm dump … versionName` shows `1.8` or `1.0-stub` | The real AA APK install failed. Re-run `--setup` with the `.apkm` in the skill dir and the `-i com.android.vending` flag. |
 
 ## What's in this skill

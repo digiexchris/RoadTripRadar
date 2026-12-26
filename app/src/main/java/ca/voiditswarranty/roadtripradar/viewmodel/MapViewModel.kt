@@ -73,7 +73,7 @@ class MapViewModel(
      * Optional externally-supplied [CoroutineScope]. When null (the phone Activity
      * path), polling/launch run on [viewModelScope] and are cancelled when the
      * Activity destroys the ViewModel. When supplied (the Android Auto path via
-     * [ca.voiditswarranty.roadtripradar.car.CarViewModelHolder]), they run on an
+     * [ca.voiditswarranty.roadtripradar.viewmodel.MapViewModelHolder]), they run on an
      * app-scoped supervisor scope so they survive Activity destruction while the
      * car Session is alive.
      */
@@ -270,6 +270,8 @@ class MapViewModel(
     var temperatureUnit by mutableStateOf(prefsRepo.temperatureUnit)
         private set
     var poiIconOpacity by mutableStateOf(prefsRepo.poiIconOpacity)
+        private set
+    var ringOpacity by mutableStateOf(prefsRepo.ringOpacity)
         private set
     var mapStyle by mutableStateOf(
         try { prefsRepo.mapStyle } catch (_: IllegalArgumentException) {
@@ -775,6 +777,15 @@ class MapViewModel(
 
     fun savePoiIconOpacity() {
         prefsRepo.poiIconOpacity = poiIconOpacity
+    }
+
+    fun updateRingOpacity(opacity: Float) {
+        ringOpacity = opacity
+        notifyRefresh()
+    }
+
+    fun saveRingOpacity() {
+        prefsRepo.ringOpacity = ringOpacity
     }
 
     fun updateKeepScreenOn(on: Boolean) {
@@ -1787,12 +1798,14 @@ class MapViewModel(
         windSpeedUnit = WindSpeedUnit.valueOf(PrefsDefaults.WIND_SPEED_UNIT)
         temperatureUnit = TemperatureUnit.valueOf(PrefsDefaults.TEMPERATURE_UNIT)
         poiIconOpacity = PrefsDefaults.POI_ICON_OPACITY
+        ringOpacity = PrefsDefaults.RING_OPACITY
         keepScreenOn = PrefsDefaults.KEEP_SCREEN_ON
         autostartPoiLoadingOnLaunch = PrefsDefaults.AUTOSTART_POI_LOADING_ON_LAUNCH
         useGps = PrefsDefaults.USE_GPS
         gpsIconOpacity = PrefsDefaults.GPS_ICON_OPACITY
         mapCenterOffsetPortraitFraction = PrefsDefaults.MAP_CENTER_OFFSET_PORTRAIT_FRACTION
         mapCenterOffsetLandscapeFraction = PrefsDefaults.MAP_CENTER_OFFSET_LANDSCAPE_FRACTION
+        mapCenterOffsetCarFraction = PrefsDefaults.MAP_CENTER_OFFSET_CAR_FRACTION
         isTrackingCamera = true
         isNorthUp = false
         waypoints.clear()

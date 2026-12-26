@@ -429,6 +429,7 @@ internal fun MapScreenContent(
                 RadarRingsLayers(
                     radarData = radarData,
                     isDarkStyle = mapOverlaysDark,
+                    ringOpacity = vm.ringOpacity,
                 )
 
                 PoiLoadBoundsLayer(

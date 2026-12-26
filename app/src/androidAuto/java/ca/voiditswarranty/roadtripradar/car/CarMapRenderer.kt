@@ -11,6 +11,7 @@ import androidx.car.app.SurfaceContainer
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
+import ca.voiditswarranty.roadtripradar.viewmodel.MapViewModelHolder
 
 /**
  * Bridges the Android Auto map [SurfaceContainer] to a MapLibre [CarMapContainer].
@@ -31,7 +32,7 @@ class CarMapRenderer(
     lifecycle: Lifecycle,
 ) : SurfaceCallback, DefaultLifecycleObserver {
 
-    private val mapContainer = CarMapContainer(carContext, CarViewModelHolder.ensureInitialized(carContext.applicationContext))
+    private val mapContainer = CarMapContainer(carContext, MapViewModelHolder.ensureInitialized(carContext.applicationContext))
     private var surfaceContainer: SurfaceContainer? = null
     private var presentation: Presentation? = null
     private var virtualDisplay: VirtualDisplay? = null

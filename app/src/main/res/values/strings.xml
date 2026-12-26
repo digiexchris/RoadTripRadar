@@ -60,6 +60,7 @@
     <string name="menu_weather">Weather</string>
     <string name="menu_system">System</string>
     <string name="menu_help">Help</string>
+    <string name="action_support_project">Support The Project</string>
     <string name="menu_help_info">Help &amp; Info</string>
 
     <!-- Weather toggles -->
@@ -120,6 +121,8 @@
     <string name="tutorial_map_setting_center_offset_car_body">How far down the screen the map is anchored when displayed on an Android Auto head unit. Independent from the phone\'s portrait and landscape offsets, so you can tune each surface for its viewport.</string>
     <string name="tutorial_map_setting_poi_opacity_title">Places icon opacity</string>
     <string name="tutorial_map_setting_poi_opacity_body">Fade nearby place icons in or out so they don\'t cover the map. 0%% hides them entirely.</string>
+    <string name="tutorial_map_setting_ring_opacity_title">Range ring opacity</string>
+    <string name="tutorial_map_setting_ring_opacity_body">Fade the distance rings around your location and their labels. Slide all the way down to hide them entirely.</string>
     <string name="tutorial_map_setting_auto_advance_toggle_title">Auto-advance</string>
     <string name="tutorial_map_setting_auto_advance_toggle_body">When on, the active waypoint advances automatically as you reach each stop. Turn off to step manually using the long-press shortcut on the zoom buttons.</string>
     <string name="tutorial_map_setting_auto_advance_threshold_title">Advance distance</string>
@@ -188,6 +191,7 @@
     <string name="settings_map_center_offset_landscape">Map Center Offset (Landscape)</string>
     <string name="settings_map_center_offset_car">Map Center Offset (Car)</string>
     <string name="settings_places_icon_opacity">Places Icon Opacity</string>
+    <string name="settings_ring_opacity">Range Ring Opacity</string>
     <string name="theme_current">Theme: %s</string>
     <string name="action_choose_theme">Choose Theme</string>
 

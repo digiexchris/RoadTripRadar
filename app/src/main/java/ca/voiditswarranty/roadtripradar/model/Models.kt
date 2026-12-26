@@ -148,6 +148,7 @@ object PrefsDefaults {
     const val WEATHER_WIDGET_SIZE = 60f
     const val COMPASS_WIDGET_SIZE = 72f
     const val POI_ICON_OPACITY = 0.66f
+    const val RING_OPACITY = 0.7f
     const val KEEP_SCREEN_ON = true
     const val AUTOSTART_POI_LOADING_ON_LAUNCH = true
     const val USE_GPS = true
@@ -215,6 +216,14 @@ fun ringDistancesForZoom(zoom: Double): List<Length> = when {
     zoom >= 4 -> listOf(100.kilometers, 250.kilometers, 500.kilometers, 1000.kilometers)
     else -> listOf(200.kilometers, 500.kilometers, 1000.kilometers)
 }
+
+/**
+ * Opacity for the range-ring distance labels, given the ring-line opacity setting. Labels are
+ * fully opaque at the default ring opacity and above (for legibility), and fade out with the
+ * lines below it, so 0 hides both.
+ */
+fun ringLabelOpacity(ringOpacity: Float): Float =
+    (ringOpacity / PrefsDefaults.RING_OPACITY).coerceIn(0f, 1f)
 
 fun formatDistanceLabel(distance: Length, useMetric: Boolean): String {
     return if (useMetric) {

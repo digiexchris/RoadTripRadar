@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Spacer
@@ -91,6 +92,8 @@ import ca.voiditswarranty.roadtripradar.ui.tutorial.TutorialGroup
 import ca.voiditswarranty.roadtripradar.ui.tutorial.stepsFor
 import ca.voiditswarranty.roadtripradar.ui.tutorial.tutorialAnchor
 import ca.voiditswarranty.roadtripradar.viewmodel.MapViewModel
+
+private const val SUPPORT_PROJECT_URL = "https://ko-fi.com/voiditswarranty"
 
 internal data class DrawerAction(
     val label: String,
@@ -596,6 +599,16 @@ fun ActionsDrawer(
                                         )
                                     }
                                 }
+                                item(span = { GridItemSpan(maxLineSpan) }) {
+                                    DrawerTextButton(
+                                        label = stringResource(R.string.action_support_project),
+                                        onClick = {
+                                            context.startActivity(
+                                                Intent(Intent.ACTION_VIEW, Uri.parse(SUPPORT_PROJECT_URL)),
+                                            )
+                                        },
+                                    )
+                                }
                             }
                         }
                     }
@@ -771,6 +784,39 @@ internal fun DrawerActionFab(
                 .alpha(if (enabled) 1f else 0.5f),
         ) {
             Icon(imageVector = icon, contentDescription = null)
+            Text(
+                text = label,
+                style = MaterialTheme.typography.titleMedium,
+                textAlign = TextAlign.Center,
+            )
+        }
+    }
+}
+
+/** A label-only drawer button, half the height of [DrawerActionFab] and in the same style. */
+@Composable
+internal fun DrawerTextButton(
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val shape = RoundedCornerShape(20.dp)
+    Surface(
+        onClick = onClick,
+        shape = shape,
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .border(1.dp, MaterialTheme.colorScheme.outline, shape),
+        color = MaterialTheme.colorScheme.primaryContainer,
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        tonalElevation = 3.dp,
+        shadowElevation = 6.dp,
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.padding(horizontal = 8.dp),
+        ) {
             Text(
                 text = label,
                 style = MaterialTheme.typography.titleMedium,
