@@ -4,8 +4,8 @@ RoadTripRadari esmane väljalase.
 - Asimuudipõhine navigeerimine huvipunktideni
 - Huvipunktide otsing nime või kategooria järgi
 - Huvipunkti lisamine kaardile pika vajutusega
-- Kaugusringid teie asukoha ümber
-- Kiiruse kuvamine meetermõõdustikus või imperiaalühikutes
+- Kaugusringid sinu asukoha ümber
+- Kiiruse kuvamine meetermõõdustikus või inglise mõõtühikutes
 - Kolm kaardistiili: Liberty, Dark, Color Dark
 - Kompassinupp suunalülitiga
 - Reguleeritav radari läbipaistvus

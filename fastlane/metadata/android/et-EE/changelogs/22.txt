@@ -1,1 +1,1 @@
-Lisage nupp „Kiirtoimingud“, et menüüd „Kiirtoimingud“ oleks lihtsam leida.
+Lisasime nupp „Kiirtoimingud“, et menüüd „Kiirtoimingud“ oleks lihtsam leida.

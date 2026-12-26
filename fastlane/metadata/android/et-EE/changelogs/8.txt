@@ -1,1 +1,1 @@
-F-Droidi torustiku kohandused
+F-Droidi kompileerimisprotsessi kohendused

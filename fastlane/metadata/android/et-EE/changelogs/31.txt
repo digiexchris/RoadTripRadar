@@ -1,2 +1,2 @@
-Lisa kõikidesse menüüdesse tagasi navigeerimise tugi, selle asemel et oleks ainult sulgemisnupp.
-Allow the waypoint info slideout to appear when you tap your current target waypoint and when you tap the navigation widget.
+Lisasime kõikidesse menüüdesse tagasi tee juhatamise toe, selle asemel et oleks ainult sulgemisnupp.
+Luba teekonnapunkti teabe akna avanemine, kui puudutad hetkel järgmist teekonnapunkti või tee juhatamise vidinat.
