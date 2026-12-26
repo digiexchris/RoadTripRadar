@@ -1,14 +1,18 @@
 #!/usr/bin/env bash
-# run-car-dhu — enable Android Auto dev mode on the Medium_Phone AVD, start
+# run-car-dhu — enable Android Auto dev mode on the RTR_Auto_API36 AVD, start
 # the AA head unit server, and connect the Desktop Head Unit (DHU) to it so
 # the car surface (RoadTripRadar's CarAppService) renders in a desktop window.
 #
 # Usage:
-#   ./.claude/skills/run-car-dhu/run.sh                  # full pipeline (boot → dev mode → HU server → DHU)
+#   ./.claude/skills/run-car-dhu/run.sh                  # every run: boot → HU server → DHU (dev mode only if off)
 #   ./.claude/skills/run-car-dhu/run.sh --skip-emulator  # AVD already attached
 #   ./.claude/skills/run-car-dhu/run.sh --skip-devmode   # AA dev mode + HU server already on; just forward + DHU
 #   ./.claude/skills/run-car-dhu/run.sh --setup          # idempotent one-time AVD setup (overlayfs + real AA + role)
+#   ./.claude/skills/run-car-dhu/run.sh --create-avd     # only create the AVD (and download its image)
 #   ./.claude/skills/run-car-dhu/run.sh --stop           # kill the DHU and the emulator we started
+#   ./.claude/skills/run-car-dhu/run.sh --phone          # real phone (Google's supported way): only forwards the HU port + starts the DHU
+#   ./.claude/skills/run-car-dhu/run.sh --phone=IP       # phone on the network: DHU connects to IP:5277 directly, no adb at all
+#   ./.claude/skills/run-car-dhu/run.sh --phone --stop   # close the DHU and remove the port forward
 #
 # THIS IS THE PRIMARY AGENT PATH. See SKILL.md for background on the one-time
 # AVD setup (writable /product overlayfs + real AA APK + system-priv-app +
@@ -26,13 +30,22 @@ export ANDROID_SDK
 export ANDROID_HOME="$ANDROID_SDK"
 export PATH="$ANDROID_SDK/platform-tools:$ANDROID_SDK/emulator:$ANDROID_SDK/cmdline-tools/latest/bin:$PATH"
 
-# AVD: API 35 google_apis (NOT playstore) — userdebug build where `adb root`
+# AVD: API 36.1 google_apis (NOT playstore) — userdebug build where `adb root`
 # works without Magisk. The setup path uses -writable-system (overlayfs on
 # /product) to (a) remove the platform AA stub and (b) install the real AA as
 # a system priv-app so it qualifies for the SYSTEM_AUTOMOTIVE_PROJECTION role
 # that Android 15's CompanionDeviceManager requires. See SKILL.md and NOTES.md.
-AVD="Medium_Phone"
-DHU_BIN="$ANDROID_SDK/extras/google/auto/desktop-head-unit"
+# A dedicated AVD that this script creates on first use (see ensure_avd), so it
+# never touches the user's own AVDs. Override with RCD_AVD=<name> to use another
+# AVD; it must be on a google_apis image (see above).
+AVD="${RCD_AVD:-RTR_Auto_API36}"
+AVD_IMAGE="system-images;android-36.1;google_apis;x86_64"
+AVD_HOME="${ANDROID_AVD_HOME:-$HOME/.android/avd}"
+EMULATOR_BIN="$ANDROID_SDK/emulator/emulator"
+# Same command-line tools release as .devcontainer/Dockerfile.
+CMDLINE_TOOLS_URL="https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip"
+# RCD_DHU_BIN overrides the DHU executable (e.g. a wrapper script for testing).
+DHU_BIN="${RCD_DHU_BIN:-$ANDROID_SDK/extras/google/auto/desktop-head-unit}"
 SHOTS_DIR="$SKILL_DIR/shots"
 mkdir -p "$SHOTS_DIR"
 
@@ -57,16 +70,22 @@ AA_RUNTIME_PERMS=(
 )
 
 SKIP_EMULATOR=0
+CREATE_AVD=0
 SKIP_DEVMODE=0
 SETUP=0
 STOP=0
+PHONE=0
+PHONE_IP=""
 for arg in "$@"; do
   case "$arg" in
     --skip-emulator) SKIP_EMULATOR=1 ;;
     --skip-devmode)  SKIP_DEVMODE=1  ;;
     --setup)         SETUP=1 ;;
     --stop)          STOP=1 ;;
-    -h|--help) sed -n '2,17p' "$0"; exit 0 ;;
+    --create-avd)    CREATE_AVD=1 ;;
+    --phone)         PHONE=1 ;;
+    --phone=*)       PHONE=1; PHONE_IP="${arg#--phone=}" ;;
+    -h|--help) sed -n '2,15p' "$0"; exit 0 ;;
     *) echo "unknown flag: $arg" >&2; exit 2 ;;
   esac
 done
@@ -76,18 +95,152 @@ if [ "$STOP" -eq 1 ]; then
   # Bracket trick so the pattern can't match this very command line (which
   # would self-kill the shell with exit 144).
   pkill -f "[d]esktop-head-unit" 2>/dev/null || true
-  adb emu kill 2>/dev/null || true
-  echo "stopped (DHU + emulator)"
+  STOP_ADB="$ANDROID_SDK/platform-tools/adb"
+  if [ "$PHONE" -eq 1 ]; then
+    # Host-side only: drops this machine's port forward, sends nothing to the phone.
+    "$STOP_ADB" forward --remove tcp:5277 2>/dev/null || true
+    echo "stopped (DHU + port forward)"
+  else
+    # Kill emulators by serial, so this can never reach an attached phone.
+    "$STOP_ADB" devices 2>/dev/null | awk 'NR>1 && $1 ~ /^emulator-/ {print $1}' \
+      | while read -r emu; do "$STOP_ADB" -s "$emu" emu kill 2>/dev/null || true; done
+    echo "stopped (DHU + emulator)"
+  fi
   exit 0
 fi
 
 [ -x "$DHU_BIN" ] || {
   echo "DHU not found at $DHU_BIN." >&2
-  echo "Install it: sdkmanager \"extras;google;auto\" (ships DHU 2.0)." >&2
+  echo "Install it: sdkmanager --channel=1 \"extras;google;auto\" (DHU 2.1, beta channel)." >&2
   exit 1
 }
 
 ADB="$ANDROID_SDK/platform-tools/adb"
+
+# Check the DHU's shared libraries now, before spending a minute booting the
+# emulator only for the DHU to fail at the end.
+if ldd "$DHU_BIN" 2>/dev/null | grep -q "not found"; then
+  echo "The DHU is missing shared libraries:" >&2
+  ldd "$DHU_BIN" | grep "not found" | sed 's/^/    /' >&2
+  echo "On Debian/Ubuntu: sudo apt install libc++1 libc++abi1" >&2
+  exit 1
+fi
+
+# Start the DHU window and check it survives the handshake. $1 names the device
+# side in messages; $2 is the head unit server address (default: the adb
+# forward on localhost:5277).
+launch_dhu() {
+  local target="${2:-5277}"
+  echo "==> launching DHU (--adb=$target) on DISPLAY=${DISPLAY:-:0}"
+  # Headless (-h) suppresses the Qt window; drop it to get the visible car surface.
+  # The DHU reads console commands from stdin and quits at end of input, so it must
+  # NOT get /dev/null (it would exit right after "connected."). Feed it a stdin that
+  # never ends, and stop that feeder once the DHU exits.
+  #
+  # The DHU also runs with its clock shifted back (fakeclock.c, via LD_PRELOAD):
+  # it rejects the phone's certificate as expired otherwise ("Communication error
+  # 14" on the phone). DHU_CLOCK_OFFSET_DAYS=0 turns this off.
+  local CLOCK_DAYS FAKECLOCK_SO DHU_PID
+  CLOCK_DAYS="${DHU_CLOCK_OFFSET_DAYS:-365}"
+  FAKECLOCK_SO=""
+  if [ "$CLOCK_DAYS" != "0" ]; then
+    FAKECLOCK_SO="$SHOTS_DIR/fakeclock.so"
+    if [ ! -f "$FAKECLOCK_SO" ] || [ "$SKILL_DIR/fakeclock.c" -nt "$FAKECLOCK_SO" ]; then
+      command -v gcc >/dev/null || { echo "gcc is needed to build fakeclock.so (apt install gcc)" >&2; return 1; }
+      gcc -shared -fPIC -O2 -o "$FAKECLOCK_SO" "$SKILL_DIR/fakeclock.c" -ldl \
+        || { echo "failed to build fakeclock.so" >&2; return 1; }
+    fi
+    echo "    DHU clock shifted back $CLOCK_DAYS days (DHU_CLOCK_OFFSET_DAYS=0 to disable)"
+  fi
+  DISPLAY="${DISPLAY:-:0}" setsid bash -c '
+    if [ -n "$2" ]; then export LD_PRELOAD="$2" FAKE_OFFSET_SECS="$3"; fi
+    "$1" --adb="$4" < <(exec sleep infinity); kill $! 2>/dev/null' \
+    _ "$DHU_BIN" "$FAKECLOCK_SO" "$((CLOCK_DAYS * 86400))" "$target" \
+    >"$SHOTS_DIR/dhu.log" 2>&1 < /dev/null &
+  DHU_PID=$!
+  disown
+  echo "    DHU PID: $DHU_PID  log: $SHOTS_DIR/dhu.log"
+  sleep 8
+
+  if kill -0 $DHU_PID 2>/dev/null; then
+    echo "==> DHU is ALIVE — handshake completed. Take a window screenshot:"
+    echo "    DISPLAY=${DISPLAY:-:0} xwd -root -silent | convert xwd:- $SHOTS_DIR/dhu-window.png"
+    echo "    (or: import -window root $SHOTS_DIR/dhu-window.png)"
+  else
+    echo "==> DHU EXITED shortly after 'connected'." >&2
+    echo "    Check $SHOTS_DIR/dhu.log. Common causes:" >&2
+    echo "    - DHU missing runtime libs: 'apt install libc++1 libc++abi1'" >&2
+    echo "    - 'certificate has expired' in the log / 'Communication error 14' on the" >&2
+    echo "      phone: raise DHU_CLOCK_OFFSET_DAYS (default 365)" >&2
+    echo "    - Head unit server not running on the $1: start it from Android" >&2
+    echo "      Auto's menu (Start head unit server), then re-run" >&2
+    echo "    - Android Auto first-launch setup not finished on the $1" >&2
+    tail -8 "$SHOTS_DIR/dhu.log" | grep -vE "^ALSA|^Jack|^Cannot connect" >&2 || true
+    return 1
+  fi
+}
+
+# --- Phone mode ----------------------------------------------------------------
+# Real phone running Android Auto from Google Play: Google's supported setup.
+# The ONLY adb command that reaches the phone is the port forward to Android
+# Auto's head unit server (`adb -s <serial> forward tcp:5277 tcp:5277`).
+# `adb devices` only asks this machine's adb server what is attached. No shell,
+# install, settings or UI commands are sent; the user starts the head unit
+# server on the phone by hand.
+if [ "$PHONE" -eq 1 ]; then
+  [ "$SETUP" -eq 0 ] && [ "$CREATE_AVD" -eq 0 ] && [ "$SKIP_EMULATOR" -eq 0 ] \
+    && [ "$SKIP_DEVMODE" -eq 0 ] \
+    || { echo "--phone can't be combined with emulator options" >&2; exit 2; }
+  if [ -n "$PHONE_IP" ]; then
+    # Network: no adb at all. The DHU dials Android Auto's head unit server
+    # on the phone directly.
+    case "$PHONE_IP" in *:*) target="$PHONE_IP" ;; *) target="$PHONE_IP:5277" ;; esac
+    cat <<EOF
+==> phone mode over the network: $target (no adb)
+    On the phone: Android Auto menu (⋮) → "Start head unit server".
+EOF
+    launch_dhu "phone" "$target" || {
+      echo "    If the phone's head unit server is running, it may only accept" >&2
+      echo "    connections from the phone itself. Use --phone (adb forward)," >&2
+      echo "    over USB or wireless debugging." >&2
+      exit 3; }
+    echo
+    echo "Ready. Open RoadTripRadar from the head unit's launcher."
+    echo "Stop with: $0 --phone --stop"
+    exit 0
+  fi
+  serial="${RCD_PHONE_SERIAL:-}"
+  if [ -z "$serial" ]; then
+    phones=$("$ADB" devices 2>/dev/null | awk 'NR>1 && $2=="device" && $1 !~ /^emulator-/ {print $1}')
+    count=$(printf '%s' "$phones" | grep -c . || true)
+    if [ "$count" -eq 0 ]; then
+      echo "No phone found. Plug it in by USB, enable USB debugging, and accept" >&2
+      echo "this computer's prompt on the phone. ('$ADB devices' should list it.)" >&2
+      exit 1
+    elif [ "$count" -gt 1 ]; then
+      echo "More than one phone attached:" >&2
+      printf '    %s\n' $phones >&2
+      echo "Pick one with RCD_PHONE_SERIAL=<serial>." >&2
+      exit 1
+    fi
+    serial="$phones"
+  fi
+  cat <<EOF
+==> phone mode: $serial
+    On the phone, if you haven't already:
+      1. Android Auto settings: tap "Version and permission info" 10 times, OK.
+      2. Android Auto menu (⋮): "Start head unit server".
+      3. Install RoadTripRadar from Android Studio.
+EOF
+  echo "==> forwarding tcp:5277 to the phone's head unit server"
+  "$ADB" -s "$serial" forward tcp:5277 tcp:5277 \
+    || { echo "port forward failed" >&2; exit 1; }
+  launch_dhu "phone" || exit 3
+  echo
+  echo "Ready. Open RoadTripRadar from the head unit's launcher."
+  echo "Stop with: $0 --phone --stop"
+  exit 0
+fi
 
 # --- Emulator-only safety guards ---------------------------------------------
 # This skill issues destructive adb commands (install-multiple, pm uninstall,
@@ -192,14 +345,14 @@ clear_stale_emulator_locks() {
 # projection role no longer applies. We do NOT pass -wipe-data: that would
 # wipe /data (uninstalling the real AA, dropping the role grant and runtime
 # perms) and break the idempotent re-run. To start fresh, wipe the AVD
-# manually (`emulator -avd Medium_Phone -wipe-data` or the AVD manager) once,
+# manually (`$EMULATOR_BIN -avd $AVD -wipe-data` or the AVD manager) once,
 # THEN run `--setup`.
 launch_emulator_and_wait() {  # launch_emulator_and_wait [reason]
   local reason="${1:-}"
   [ -n "$reason" ] && reason=" ($reason)"
   echo "==> launching emulator (AVD=$AVD)${reason} on DISPLAY=${DISPLAY:-:0}"
   clear_stale_emulator_locks
-  DISPLAY="${DISPLAY:-:0}" setsid "$ANDROID_SDK/emulator/emulator" -avd "$AVD" \
+  DISPLAY="${DISPLAY:-:0}" setsid "$EMULATOR_BIN" -avd "$AVD" \
     -no-boot-anim -no-snapshot -no-snapshot-load -no-snapshot-save \
     -writable-system \
     $(emu_gpu_flags) -accel auto -partition-size 2048 -no-metrics \
@@ -213,6 +366,53 @@ launch_emulator_and_wait() {  # launch_emulator_and_wait [reason]
     sleep 10
   done
   [ "$b" = "1" ] || { echo "emulator did not boot (see $SHOTS_DIR/emulator.log)" >&2; exit 1; }
+}
+
+# --- AVD creation --------------------------------------------------------------
+# Install the SDK command-line tools (sdkmanager/avdmanager) if they're missing.
+# Android Studio doesn't install them by default.
+ensure_cmdline_tools() {
+  [ -x "$ANDROID_SDK/cmdline-tools/latest/bin/avdmanager" ] && return 0
+  echo "==> installing the SDK command-line tools into $ANDROID_SDK/cmdline-tools/latest"
+  local tmp; tmp=$(mktemp -d)
+  curl -fsSL -o "$tmp/cmdline-tools.zip" "$CMDLINE_TOOLS_URL" \
+    || { echo "    download failed: $CMDLINE_TOOLS_URL" >&2; rm -rf "$tmp"; exit 1; }
+  unzip -q "$tmp/cmdline-tools.zip" -d "$tmp"
+  mkdir -p "$ANDROID_SDK/cmdline-tools"
+  mv "$tmp/cmdline-tools" "$ANDROID_SDK/cmdline-tools/latest"
+  rm -rf "$tmp"
+}
+
+# Make sure $AVD exists and is on a rootable google_apis image. Creates it (and
+# downloads its system image) if missing. Never modifies an existing AVD: if one
+# with this name is on another image, stop and say so.
+ensure_avd() {
+  local ini="$AVD_HOME/$AVD.ini"
+  if [ -f "$ini" ]; then
+    local dir sysdir
+    dir=$(sed -n 's/^path=//p' "$ini")
+    sysdir=$(sed -n 's/^image\.sysdir\.1 *= *//p' "$dir/config.ini" 2>/dev/null)
+    case "$sysdir" in
+      */google_apis/*) echo "==> using AVD $AVD ($sysdir)"; return 0 ;;
+    esac
+    echo "AVD '$AVD' uses '${sysdir:-unknown image}', which can't be rooted." >&2
+    echo "It needs a 'Google APIs' image ($AVD_IMAGE). Change its image in" >&2
+    echo "Android Studio's Device Manager, or unset RCD_AVD to let this script" >&2
+    echo "create its own AVD." >&2
+    exit 1
+  fi
+  ensure_cmdline_tools
+  local bin="$ANDROID_SDK/cmdline-tools/latest/bin"
+  echo "==> downloading $AVD_IMAGE (one-time, ~1.5 GB)"
+  "$bin/sdkmanager" --sdk_root="$ANDROID_SDK" "$AVD_IMAGE" "emulator" "platform-tools" \
+    || { echo "    sdkmanager failed. If it asked you to accept a licence, run:" >&2
+         echo "      $bin/sdkmanager --sdk_root=$ANDROID_SDK --licenses" >&2
+         exit 1; }
+  local device=medium_phone
+  "$bin/avdmanager" list device -c 2>/dev/null | grep -qx medium_phone || device=pixel_6
+  echo "==> creating AVD $AVD ($device, $AVD_IMAGE)"
+  echo no | "$bin/avdmanager" create avd -n "$AVD" -k "$AVD_IMAGE" -d "$device" \
+    || { echo "    avdmanager create avd failed" >&2; exit 1; }
 }
 
 stop_emulator() {
@@ -240,8 +440,45 @@ reboot_and_wait() {
     sleep 5
   done
   [ "$b" = "1" ] || { echo "AVD did not come back after reboot" >&2; exit 1; }
-  "$ADB" root >/dev/null 2>&1 || true
-  sleep 1
+  become_root
+}
+
+# retry_quiet <tries> <cmd...>: run cmd once a second until it succeeds.
+retry_quiet() {
+  local n="$1"; shift
+  for _ in $(seq 1 "$n"); do "$@" && return 0; sleep 1; done
+  return 1
+}
+
+# Restart adbd as root and wait until it really is root. `adb root` restarts adbd,
+# so the device drops off adb for a moment; commands sent in that window fail
+# silently. Fails loudly on images that can't be rooted (google_apis_playstore
+# and other production builds), instead of letting the remount step fail vaguely.
+become_root() {
+  local out uid=""
+  for _ in $(seq 1 10); do
+    out=$("$ADB" root 2>&1 || true)
+    "$ADB" wait-for-device
+    uid=$("$ADB" shell id -u 2>/dev/null | tr -d '\r')
+    [ "$uid" = "0" ] && return 0
+    sleep 2
+  done
+  echo "    FAILED to get root on the emulator. adb root said:" >&2
+  printf '%s\n' "$out" | sed 's/^/      /' >&2
+  echo "    This image can't be rooted. Use an AVD on a 'Google APIs' image (not" >&2
+  echo "    'Google Play'): system-images;android-36.1;google_apis;x86_64." >&2
+  exit 1
+}
+
+# Run `adb remount` and print what it said, so a failure shows its reason.
+remount_verbose() {
+  local out
+  out=$("$ADB" remount 2>&1 || true)
+  printf '%s\n' "$out" | sed 's/^/      remount: /'
+}
+
+product_writable() {
+  "$ADB" shell "touch /product/.rwtest && rm -f /product/.rwtest" >/dev/null 2>&1
 }
 
 # Ensure /product is writable via the -writable-system overlay. `adb remount`
@@ -252,30 +489,23 @@ reboot_and_wait() {
 # successfully and returns immediately. Errors out with a clear hint if the
 # emulator was launched WITHOUT -writable-system (remount can't help then).
 ensure_overlay_rw() {
-  "$ADB" root >/dev/null 2>&1 || true
-  "$ADB" wait-for-device
-  sleep 1
-  "$ADB" root >/dev/null 2>&1 || true
-  sleep 1
-  "$ADB" remount >/dev/null 2>&1 || true
-  if "$ADB" shell "touch /product/.rwtest 2>/dev/null" >/dev/null 2>&1 \
-     && "$ADB" shell "rm -f /product/.rwtest" >/dev/null 2>&1; then
+  become_root
+  remount_verbose
+  if product_writable; then
     echo "    /product is writable (overlay active)"
     return 0
   fi
   echo "    /product not writable after remount — rebooting to activate the overlay"
   reboot_and_wait
-  "$ADB" root >/dev/null 2>&1 || true; sleep 1
-  "$ADB" remount >/dev/null 2>&1 || true
-  if "$ADB" shell "touch /product/.rwtest 2>/dev/null" >/dev/null 2>&1 \
-     && "$ADB" shell "rm -f /product/.rwtest" >/dev/null 2>&1; then
+  remount_verbose
+  if product_writable; then
     echo "    /product is writable after reboot"
     return 0
   fi
-  echo "    FAILED to make /product writable." >&2
+  echo "    FAILED to make /product writable (see the remount output above)." >&2
   echo "    Was the emulator launched with -writable-system? This script adds it" >&2
   echo "    automatically when IT launches the AVD; if you booted the AVD yourself," >&2
-  echo "    relaunch with:  emulator -avd $AVD -writable-system -no-snapshot" >&2
+  echo "    relaunch with:  $EMULATOR_BIN -avd $AVD -writable-system -no-snapshot" >&2
   exit 1
 }
 
@@ -357,21 +587,27 @@ run_setup() {
   fi
 
   echo "==> [3/6] install the real Android Auto APK (installer=com.android.vending)"
-  local aa_ver aa_inst
+  local aa_ver aa_inst aa_code apkm="" apkm_code=0
   aa_ver=$(aa_real_version)
   aa_inst=$(aa_real_installer)
-  if [ -n "${aa_ver:-}" ] && [ "${aa_inst:-}" = "com.android.vending" ]; then
+  aa_code=$("$ADB" shell dumpsys package $AA_PKG 2>/dev/null | tr -d '\r' \
+            | grep -m1 -oE 'versionCode=[0-9]+' | cut -d= -f2)
+  # Newest saved bundle wins: Android Auto refuses to connect ("update from
+  # Google Play") once its build is too old, so drop newer .apkm files here
+  # and re-run --setup to upgrade.
+  apkm=$(printf '%s\n' "${APKM_GLOB[@]}" | while read -r f; do
+           [ -f "$f" ] && echo "$f"; done | sort -V | tail -1)
+  [ -n "$apkm" ] || { echo "    .apkm not found in $SKILL_DIR" >&2
+     echo "    Download the Android Auto x86_64 .apkm from APKMirror and put it in $SKILL_DIR" >&2
+     echo "    (Cloudflare blocks curl, so use a browser.)" >&2
+     exit 1; }
+  apkm_code=$(basename "$apkm" | grep -oE -- '-release-[0-9]+' | grep -oE '[0-9]+$' || echo 0)
+  if [ -n "${aa_ver:-}" ] && [ "${aa_inst:-}" = "com.android.vending" ] \
+     && [ "${aa_code:-0}" -ge "${apkm_code:-0}" ]; then
     echo "    already installed ($aa_ver)"
   else
-    echo "    installing (current=${aa_ver:-<none>} installer=${aa_inst:-<none>})"
-    local apkm=""
-    for f in "${APKM_GLOB[@]}"; do
-      if [ -f "$f" ]; then apkm="$f"; break; fi
-    done
-    [ -n "$apkm" ] || { echo "    .apkm not found in $SKILL_DIR" >&2
-       echo "    Download the Android Auto x86_64 .apkm from APKMirror and put it in $SKILL_DIR" >&2
-       echo "    (Cloudflare blocks curl, so use a browser.)" >&2
-       exit 1; }
+    echo "    installing $(basename "$apkm")"
+    echo "    (current=${aa_ver:-<none>} installer=${aa_inst:-<none>})"
     local extract=/tmp/rcd-aa-extract
     rm -rf "$extract" && mkdir -p "$extract"
     unzip -q -o "$apkm" -d "$extract"
@@ -388,6 +624,11 @@ run_setup() {
            echo "    registered. Reboot the AVD and re-run --setup (step 2 removes it)." >&2
            exit 1; }
     echo "    installed."
+    # Refresh the system copy made in step 5 so it matches the new version.
+    if "$ADB" shell "test -f $AA_PRIVAPP_DIR/base.apk" >/dev/null 2>&1; then
+      ensure_overlay_rw
+      "$ADB" shell "rm -f $AA_PRIVAPP_DIR/base.apk" >/dev/null 2>&1 || true
+    fi
   fi
 
   echo "==> [4/6] grant AA runtime (dangerous) permissions"
@@ -423,9 +664,9 @@ run_setup() {
     reboot_and_wait
     ensure_overlay_rw
   fi
-  # Verify the SYSTEM flag landed.
-  if ! "$ADB" shell "dumpsys package $AA_PKG" 2>/dev/null | tr -d '\r' \
-        | grep -qE 'flags=\[.*SYSTEM'; then
+  # Verify the SYSTEM flag landed. Retried: right after a reboot the package
+  # manager can still be loading, and an early check gives a false warning.
+  if ! retry_quiet 15 sh -c "'$ADB' shell dumpsys package $AA_PKG 2>/dev/null | tr -d '\r' | grep -qE 'flags=\[.*SYSTEM'"; then
     echo "    WARNING: $AA_PKG not flagged SYSTEM after reboot — role grant below may fail" >&2
   fi
 
@@ -448,8 +689,7 @@ run_setup() {
     echo "    role granted to $AA_PKG"
   fi
   # Confirm the internal|role permission is now actually granted.
-  if "$ADB" shell "dumpsys package $AA_PKG" 2>/dev/null | tr -d '\r' \
-        | grep -q "REQUEST_COMPANION_PROFILE_AUTOMOTIVE_PROJECTION: granted=true"; then
+  if retry_quiet 15 sh -c "'$ADB' shell dumpsys package $AA_PKG 2>/dev/null | tr -d '\r' | grep -q 'REQUEST_COMPANION_PROFILE_AUTOMOTIVE_PROJECTION: granted=true'"; then
     echo "    REQUEST_COMPANION_PROFILE_AUTOMOTIVE_PROJECTION: granted=true"
   else
     echo "    WARNING: REQUEST_COMPANION_PROFILE_AUTOMOTIVE_PROJECTION not granted=true" >&2
@@ -465,6 +705,14 @@ run_setup() {
   echo "    connects reliably only after that. Then run the per-run flow:"
   echo "        $0 --skip-emulator"
 }
+
+if [ "$CREATE_AVD" -eq 1 ]; then
+  ensure_avd
+  exit 0
+fi
+
+# Any path that boots the emulator needs the AVD to exist first.
+[ "$SKIP_EMULATOR" -eq 1 ] || ensure_avd
 
 if [ "$SETUP" -eq 1 ]; then
   run_setup
@@ -517,7 +765,7 @@ fi
 # (dump_ui / tap_text / tap_desc are defined above with the setup helpers.)
 
 if [ "$SKIP_DEVMODE" -eq 0 ]; then
-  echo "==> enabling Android Auto developer mode (10 taps on the AA Version row)"
+  echo "==> opening Android Auto settings"
   # Launch AA settings directly.
   "$ADB" shell am force-stop com.google.android.projection.gearhead 2>/dev/null || true
   sleep 1
@@ -581,19 +829,48 @@ if [ "$SKIP_DEVMODE" -eq 0 ]; then
     exit 1
   fi
 
-  # Scroll to the About section so the version number is on screen.
-  for i in 1 2 3 4 5 6 7 8; do "$ADB" shell input swipe 540 1900 540 700 250; sleep 0.4; done
-  sleep 1
-  dump_ui /tmp/rcd_bot.xml
-  grep -q 'text="Version"' /tmp/rcd_bot.xml \
-    || { echo "could not find the Version row (scrolled past?)" >&2; exit 1; }
+  # Open the overflow menu (top-right "More options") and dump it to /tmp/rcd_ovf.xml.
+  # The overflow is a content-desc node whose y depends on the AA version /
+  # screen density, so find it dynamically instead of hardcoding.
+  open_overflow() {
+    dump_ui /tmp/rcd_ovf_entry.xml
+    OVC=$(python3 "$SKILL_DIR/find_node.py" /tmp/rcd_ovf_entry.xml "More options" --desc || true)
+    if [ -n "$OVC" ]; then
+      "$ADB" shell input tap $OVC
+    else
+      # Fallback to the historically-verified top-right coord.
+      echo "    (overflow not found by desc; tapping 1027 215)"
+      "$ADB" shell input tap 1027 215
+    fi
+    sleep 1.5
+    dump_ui /tmp/rcd_ovf.xml
+  }
 
-  # 10 taps on the Version ROW. In AA 17.x the version number is rendered
-  # inside the same row as the "Version" label, not as a separate text node,
-  # so any tap on the row works. The 11th tap would dismiss the dialog
-  # without accepting — stop at 10, then tap OK.
-  VERC=$(python3 "$SKILL_DIR/find_node.py" /tmp/rcd_bot.xml "Version" \
-         || python3 - <<'PY'
+  # Developer mode survives reboots, so only enable it when the head unit server
+  # items are missing from the overflow menu (i.e. the first run on a new AVD).
+  open_overflow
+  if grep -qE 'text="(Start|Stop) head unit server"' /tmp/rcd_ovf.xml; then
+    echo "==> Android Auto developer mode already on"
+  else
+    echo "==> enabling Android Auto developer mode (10 taps on the AA Version row)"
+    # Close the menu and reopen settings at the top of the list.
+    "$ADB" shell input keyevent KEYCODE_BACK
+    sleep 1
+    "$ADB" shell am start -n com.google.android.projection.gearhead/.companion.settings.DefaultSettingsActivity >/dev/null 2>&1 || true
+    sleep 2
+    # Scroll to the About section so the version number is on screen.
+    for i in 1 2 3 4 5 6 7 8; do "$ADB" shell input swipe 540 1900 540 700 250; sleep 0.4; done
+    sleep 1
+    dump_ui /tmp/rcd_bot.xml
+    grep -q 'text="Version"' /tmp/rcd_bot.xml \
+      || { echo "could not find the Version row (scrolled past?)" >&2; exit 1; }
+
+    # 10 taps on the Version ROW. In AA 17.x the version number is rendered
+    # inside the same row as the "Version" label, not as a separate text node,
+    # so any tap on the row works. The 11th tap would dismiss the dialog
+    # without accepting — stop at 10, then tap OK.
+    VERC=$(python3 "$SKILL_DIR/find_node.py" /tmp/rcd_bot.xml "Version" \
+           || python3 - <<'PY'
 import re
 xml=open('/tmp/rcd_bot.xml').read()
 for m in re.finditer(r'<node[^>]*text="(\d+\.\d+\.\d+[^"]*)"[^>]*>',xml):
@@ -602,34 +879,22 @@ for m in re.finditer(r'<node[^>]*text="(\d+\.\d+\.\d+[^"]*)"[^>]*>',xml):
         x1,y1,x2,y2=map(int,bm.groups()); print((x1+x2)//2,(y1+y2)//2); break
 PY
 )
-  echo "    version row @ $VERC"
-  for i in $(seq 1 10); do "$ADB" shell input tap $VERC; sleep 0.3; done
-  sleep 1.5
+    echo "    version row @ $VERC"
+    for i in $(seq 1 10); do "$ADB" shell input tap $VERC; sleep 0.3; done
+    sleep 1.5
 
-  # Tap the OK button on the "Allow development settings?" dialog.
-  dump_ui /tmp/rcd_dlg.xml
-  grep -q 'text="Allow development settings?"' /tmp/rcd_dlg.xml \
-    && echo "    dev-mode dialog appeared" \
-    || echo "    (no dev-mode dialog — dev mode may already be on)"
-  OKC=$(python3 "$SKILL_DIR/find_node.py" /tmp/rcd_dlg.xml "OK")
-  [ -n "$OKC" ] && { "$ADB" shell input tap $OKC; echo "    tapped OK @ $OKC"; sleep 2; } || true
+    # Tap the OK button on the "Allow development settings?" dialog.
+    dump_ui /tmp/rcd_dlg.xml
+    grep -q 'text="Allow development settings?"' /tmp/rcd_dlg.xml \
+      && echo "    dev-mode dialog appeared" \
+      || echo "    (no dev-mode dialog — dev mode may already be on)"
+    OKC=$(python3 "$SKILL_DIR/find_node.py" /tmp/rcd_dlg.xml "OK")
+    [ -n "$OKC" ] && { "$ADB" shell input tap $OKC; echo "    tapped OK @ $OKC"; sleep 2; } || true
 
-  # Open the overflow (top-right "More options") and start the head unit server.
-  # The overflow is a content-desc node ("More options") whose y depends on the
-  # AA version / screen density, so find it dynamically instead of hardcoding.
-  echo "==> starting the Android Auto head unit server"
-  dump_ui /tmp/rcd_ovf_entry.xml
-  OVC=$(python3 "$SKILL_DIR/find_node.py" /tmp/rcd_ovf_entry.xml "More options" --desc || true)
-  if [ -n "$OVC" ]; then
-    echo "    More options @ $OVC -> tap"
-    "$ADB" shell input tap $OVC
-  else
-    # Fallback to the historically-verified top-right coord.
-    echo "    (overflow not found by desc; tapping 1027 215)"
-    "$ADB" shell input tap 1027 215
+    open_overflow
   fi
-  sleep 1.5
-  dump_ui /tmp/rcd_ovf.xml
+
+  echo "==> starting the Android Auto head unit server"
   HUS=$(python3 "$SKILL_DIR/find_node.py" /tmp/rcd_ovf.xml "Start head unit server")
   if [ -z "$HUS" ]; then
     # If "Start head unit server" is absent but "Stop head unit server" is present,
@@ -655,29 +920,7 @@ echo "==> adb forward tcp:5277 tcp:5277"
 "$ADB" forward tcp:5277 tcp:5277
 "$ADB" forward --list
 
-echo "==> launching DHU (--adb=5277) on DISPLAY=${DISPLAY:-:0}"
-# Headless (-h) suppresses the Qt window; drop it to get the visible car surface.
-DISPLAY="${DISPLAY:-:0}" setsid "$DHU_BIN" --adb=5277 >"$SHOTS_DIR/dhu.log" 2>&1 < /dev/null &
-DHU_PID=$!
-disown
-echo "    DHU PID: $DHU_PID  log: $SHOTS_DIR/dhu.log"
-sleep 8
-
-if kill -0 $DHU_PID 2>/dev/null; then
-  echo "==> DHU is ALIVE — handshake completed. Take a window screenshot:"
-  echo "    DISPLAY=${DISPLAY:-:0} xwd -root -silent | convert xwd:- $SHOTS_DIR/dhu-window.png"
-  echo "    (or: import -window root $SHOTS_DIR/dhu-window.png)"
-else
-  echo "==> DHU EXITED shortly after 'connected'." >&2
-  echo "    Check $SHOTS_DIR/dhu.log. Common causes:" >&2
-  echo "    - DHU 2.0 missing runtime libs: 'apt install libc++1 libc++abi1'" >&2
-  echo "    - AA too old: install the real APK per SKILL.md" >&2
-  echo "    - Head unit server not listening: re-run dev-mode flow" >&2
-  echo "    - AA first-launch setup not completed: open AA on the AVD once," >&2
-  echo "      finish its onboarding/consent, then re-run" >&2
-  tail -8 "$SHOTS_DIR/dhu.log" | grep -vE "^ALSA|^Jack|^Cannot connect" >&2 || true
-  exit 3
-fi
+launch_dhu "emulator" || exit 3
 
 cat <<EOF
 
