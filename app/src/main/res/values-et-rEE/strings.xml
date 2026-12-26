@@ -10,36 +10,37 @@
     <string name="action_share">Jaga</string>
     <string name="action_ok">Sobib</string>
     <string name="action_decline">Keeldu</string>
+    <string name="action_dont_show_again">Don\'t Show Again</string>
     <string name="action_accept">Nõustu</string>
     <string name="action_got_it">Sain aru</string>
     <string name="action_back">Tagasi</string>
     <!-- POI slideout -->
     <string name="dropped_pin_title">Asetatud nööpnõel</string>
-    <string name="address_loading">Aadressi tuvastamine…</string>
+    <string name="address_loading">Tuvastan aadressi…</string>
     <string name="action_remove_waypoint">Eemalda</string>
-    <string name="action_center_on_map">Keskenda kaardile</string>
+    <string name="action_center_on_map">Koonda kaardi keskele</string>
     <!-- Location permission dialog -->
-    <string name="permission_location_title">Asukoha luba on vajalik</string>
-    <string name="permission_location_body">Road Trip Radar vajab juurdepääsu sinu asukohale, et näidata kaardil, kus sa asud. Parima täpsuse jaoks on soovitatav täpne asukoht, kuid töötab ka ligikaudne asukoht. Jätkamiseks puuduta valikut \"Anna luba\" või rakendusest väljumiseks \"Välju\".</string>
-    <string name="permission_grant">Anna luba</string>
-    <string name="permission_location_denied_title">Asukoht on vajalik</string>
-    <string name="permission_location_denied_body">Road Trip Radar on loodud kuvama sinu ümbrust sõidu ajal, seega ei saa see ilma asukohale juurdepääsuta töötada. Rakendus sulgub nüüd. Võid lubada asukohajuurdepääsu süsteemi seadetes ja käivitada rakenduse uuesti.</string>
+    <string name="permission_location_title">Vajalik on asukoha tuvastamise õigus</string>
+    <string name="permission_location_body">Road Trip Radar vajab juurdepääsu sinu asukohale, et näidata kaardil, kus sa asud. Parima täpsuse jaoks on soovitatav täpne asukoht, kuid töötab ka ligikaudne asukoht. Jätkamiseks puuduta valikut „Anna õigused“ või rakendusest väljumiseks „Välju“.</string>
+    <string name="permission_grant">Anna õigused</string>
+    <string name="permission_location_denied_title">Vajalik on asukoha tuvastamine</string>
+    <string name="permission_location_denied_body">Road Trip Radar on loodud kuvama sinu ümbrust sõidu ajal, seega ei saa see toimida ilma ligipääsuta sinu asukohale. Rakendus sulgub nüüd. Võid lubada asukohajuurdepääsu süsteemi seadistustes ja käivitada rakenduse uuesti.</string>
     <!-- Terms overlay -->
     <string name="terms_scroll_hint">Ülejäänu lugemiseks keri alla, seejärel saad nõustuda.</string>
     <!-- Quit dialog -->
     <string name="dialog_quit_title">Välju</string>
     <string name="dialog_quit_message">Kas oled kindel, et soovid väljuda?</string>
     <!-- Reset dialog -->
-    <string name="dialog_reset_title">Lähtesta vaikeväärtused</string>
-    <string name="dialog_reset_message">Kõik seaded lähtestatakse vaikeväärtustele.</string>
+    <string name="dialog_reset_title">Lähtesta vaikeväärtusteks</string>
+    <string name="dialog_reset_message">Kõik seadistused lähtestatakse vaikeväärtusteks.</string>
     <!-- Actions drawer - main actions -->
     <string name="action_nearby_places">Läheduses olevad kohad</string>
     <string name="action_clear_places">Eemalda kohad</string>
     <string name="action_location_search">Asukoha otsing</string>
-    <string name="action_clear_target">Clear Route</string>
+    <string name="action_clear_target">Eemalda teekond</string>
     <string name="action_track_bearing">Järgi suunda</string>
     <string name="action_track_north">Põhi üleval</string>
-    <string name="action_radar_on">Radar sees</string>
+    <string name="action_radar_on">Radar on sees</string>
     <string name="action_radar_off">Radar väljas</string>
     <!-- Actions drawer - toggle labels (stable; state shown by switch) -->
     <string name="toggle_weather_radar">Ilmaradar</string>
@@ -52,9 +53,10 @@
     <string name="menu_weather">Ilm</string>
     <string name="menu_system">Süsteem</string>
     <string name="menu_help">Abi</string>
-    <string name="menu_help_info">Abi &amp; teave</string>
+    <string name="action_support_project">Support The Project</string>
+    <string name="menu_help_info">Abi ja teave</string>
     <!-- Weather toggles -->
-    <string name="action_wind_temp_off">Tuul &amp; temp väljas</string>
+    <string name="action_wind_temp_off">Tuul ja temp. väljas</string>
     <string name="action_wind_temp_on">Tuul &amp; temp sees</string>
     <string name="action_hide_legend">Peida legend</string>
     <string name="action_show_legend">Kuva legend</string>
@@ -62,11 +64,12 @@
     <string name="action_show_timeline">Kuva ajajoon</string>
     <!-- Help page -->
     <string name="help_documentation_info">Täielik dokumentatsioon ja juriidiline teave on saadaval allolevate nuppude kaudu.</string>
-    <string name="help_show_tutorial">Kuva juhend</string>
-    <string name="help_terms">Tingimused &amp; sätted</string>
+    <string name="help_show_tutorial">Kuva juhendit</string>
+    <string name="help_terms">Legal Disclaimer</string>
+    <string name="help_safety">Safety Notice</string>
     <string name="help_radar_legend">Radari legend</string>
     <string name="help_documentation">Dokumentatsioon</string>
-    <string name="help_privacy_policy">Privaatsuspoliitika</string>
+    <string name="help_privacy_policy">Andmekaitse</string>
     <string name="help_changelog">Muudatuste logi</string>
     <string name="version_label">Versioon %s</string>
     <string name="debug_preview_whats_new">Uudiste eelvaade (silumine)</string>
@@ -80,11 +83,11 @@
     <string name="tutorial_map_welcome_title">Tere tulemast rakendusse Road Trip Radar</string>
     <string name="tutorial_map_welcome_body">Lühike ülevaade kaardi juhtnuppudest. Näpista suumimiseks, lohista kahe sõrmega üles või alla, et kaarti kallutada, ning pööra kahe sõrmega, et kaarti pöörata.</string>
     <string name="tutorial_map_speed_title">Spidomeeter</string>
-    <string name="tutorial_map_speed_body">Sinu praegune kiirus, mida kuvatakse siis, kui GPS-signaal on olemas. Vaheta km/h ja mph vahel süsteemiseadete menüüs.</string>
+    <string name="tutorial_map_speed_body">Sinu praegune kiirus, mida kuvatakse siis, kui GPS-signaal on olemas. Vaheta km/h ja mph vahel süsteemiseadistuste menüüs.</string>
     <string name="tutorial_map_compass_title">Kompass</string>
     <string name="tutorial_map_compass_body">Puuduta üks kord, et lukustada kaart asendisse, kus põhi on üleval. Puuduta uuesti, et kaart pöörduks sinu liikumissuuna järgi.</string>
     <string name="tutorial_map_drop_pin_title">Aseta nööpnõel</string>
-    <string name="tutorial_map_drop_pin_body">Tap and hold anywhere on the map to add a waypoint. Choose where it goes in your route — start, before the final stop, or end.</string>
+    <string name="tutorial_map_drop_pin_body">Teekonnapunkti lisamiseks klõpsa kaardil soovitud kohta ja hoia sõrme korraks all. Saad valida, kuhu sa oma teekonnale tahad selle punkti lisada - algusesse, lõppunkti ette või lõpppunktiks.</string>
     <string name="tutorial_map_zoom_out_title">Suumi välja</string>
     <string name="tutorial_map_zoom_out_body">Puuduta suumimiseks välja. Võid kaarti ka kahe sõrmega kokku näpistada.</string>
     <string name="tutorial_map_zoom_in_title">Suumi sisse</string>
@@ -92,29 +95,33 @@
     <string name="tutorial_map_weather_title">Ilmaradar</string>
     <string name="tutorial_map_weather_body">Puuduta, et radari animatsioon käivitada või peatada. Puuduta ja hoia, et radar täielikult välja lülitada.</string>
     <string name="tutorial_map_menu_title">Kiirtoimingute menüü</string>
-    <string name="tutorial_map_menu_body">Avab kiirtoimingute paneeli seadete, teemade ja huvipunktidega.</string>
+    <string name="tutorial_map_menu_body">Avab kiirtoimingute riba seadistuste, kujunduste ja huvipunktidega.</string>
     <!-- Tutorial: MAP_SETTINGS group -->
-    <string name="tutorial_map_setting_theme_title">Map theme</string>
-    <string name="tutorial_map_setting_theme_body">Pick the map style. Open the theme selector to switch between built-in styles or import a custom one.</string>
-    <string name="tutorial_map_setting_units_title">Units</string>
-    <string name="tutorial_map_setting_units_body">Switch between metric (km, m) and imperial (miles, yards). Affects speed, distance, and waypoint thresholds.</string>
-    <string name="tutorial_map_setting_center_offset_portrait_title">Map center offset (portrait)</string>
-    <string name="tutorial_map_setting_center_offset_portrait_body">How far down the screen the map is anchored when held vertically. Higher values leave more empty space at the top, useful when nav widgets crowd the bottom.</string>
-    <string name="tutorial_map_setting_center_offset_landscape_title">Map center offset (landscape)</string>
-    <string name="tutorial_map_setting_center_offset_landscape_body">Same idea as the portrait offset, applied when your phone is sideways.</string>
-    <string name="tutorial_map_setting_poi_opacity_title">Places icon opacity</string>
-    <string name="tutorial_map_setting_poi_opacity_body">Fade nearby place icons in or out so they don\'t cover the map. 0%% hides them entirely.</string>
-    <string name="tutorial_map_setting_auto_advance_toggle_title">Auto-advance</string>
-    <string name="tutorial_map_setting_auto_advance_toggle_body">When on, the active waypoint advances automatically as you reach each stop. Turn off to step manually using the long-press shortcut on the zoom buttons.</string>
-    <string name="tutorial_map_setting_auto_advance_threshold_title">Advance distance</string>
-    <string name="tutorial_map_setting_auto_advance_threshold_body">How close you need to be to a waypoint for auto-advance to fire. Range 25–500 m.</string>
+    <string name="tutorial_map_setting_theme_title">Kaardi kujundus</string>
+    <string name="tutorial_map_setting_theme_body">Saad valida kaardi kujunduse. Ava kujundustevalija ning saad vahetada olemasolevate valikute vahel või importida uue.</string>
+    <string name="tutorial_map_setting_units_title">Ühikud</string>
+    <string name="tutorial_map_setting_units_body">Saad vahetada meetermõõdustiku (km, m) ja briti mõõdustiku (miilid, jardid) vahel. See mõjutab kiiruse, vahemaa ja vahepunktide lävendeid.</string>
+    <string name="tutorial_map_setting_center_offset_portrait_title">Kaardi keskpunkti nihe (püstvaade)</string>
+    <string name="tutorial_map_setting_center_offset_portrait_body">Kui kaugele ekraani allosas kaart paigutatakse, kui nutiseadet hoitakse püstises asendis. Suuremad väärtused jätavad ülaossa rohkem tühja ruumi, mis on kasulik juhul, kui tee juhatamise vidinad täidavad ekraani alaosa.</string>
+    <string name="tutorial_map_setting_center_offset_landscape_title">Kaardi keskme nihe (rõhtvaade)</string>
+    <string name="tutorial_map_setting_center_offset_landscape_body">Sama idee, kui püstvaates, aga kehtib, kui nutiseade on külitsi.</string>
+    <string name="tutorial_map_setting_center_offset_car_title">Map center offset (car)</string>
+    <string name="tutorial_map_setting_center_offset_car_body">How far down the screen the map is anchored when displayed on an Android Auto head unit. Independent from the phone\'s portrait and landscape offsets, so you can tune each surface for its viewport.</string>
+    <string name="tutorial_map_setting_poi_opacity_title">Asukohtade ikooni läbipaistmatus</string>
+    <string name="tutorial_map_setting_poi_opacity_body">Hägusta läheduses olevate asukohtade ikoone nii, et nad ei kataks kogu kaardi. 0%% peidab nad sootuks.</string>
+    <string name="tutorial_map_setting_ring_opacity_title">Range ring opacity</string>
+    <string name="tutorial_map_setting_ring_opacity_body">Fade the distance rings around your location and their labels. Slide all the way down to hide them entirely.</string>
+    <string name="tutorial_map_setting_auto_advance_toggle_title">Automaatne edenemine</string>
+    <string name="tutorial_map_setting_auto_advance_toggle_body">Valiku sisselülitatamisel liigub aktiivne teekonnapunkt automaatselt edasi, kui jõuad igasse peatuskohta. Lülita see välja, et juhtida seda käsitsi, kasutades suumiknuppude pika vajutuse kiirklahvi.</string>
+    <string name="tutorial_map_setting_auto_advance_threshold_title">Edenemise vahemaa</string>
+    <string name="tutorial_map_setting_auto_advance_threshold_body">Kau kaugel peaks teekonnapunkt asuma, et automaatne edenemine käivituks. Vahemaa võib olla 25 kuni 500 meetrit.</string>
     <!-- Tutorial: ROUTE_EDITOR group -->
-    <string name="tutorial_route_nav_widget_title">Edit your route</string>
-    <string name="tutorial_route_nav_widget_body">Tap the nav widget to open the stops list. Drag to reorder, mark a stop active, remove waypoints, or clear the whole route.</string>
-    <string name="tutorial_route_long_press_out_title">Step back a waypoint</string>
-    <string name="tutorial_route_long_press_out_body">Long-press the – button to make the previous waypoint active. The nav widget points to whichever waypoint is active.</string>
-    <string name="tutorial_route_long_press_in_title">Advance to the next waypoint</string>
-    <string name="tutorial_route_long_press_in_body">Long-press the + button to make the next waypoint active. Auto-advance does this for you when you get close, but you can step manually any time. Toggle auto-advance and tune the distance threshold in Menu → Map.</string>
+    <string name="tutorial_route_nav_widget_title">Oma teekonna muutmine</string>
+    <string name="tutorial_route_nav_widget_body">Klõpsates teejuhatamise vidinat avaneb vahepeatuste loend. Lohistades saad muuta järjekorda, märkida peatuse aktiivseks, eemaldada vahepunktid või tühistada kogu teekonna.</string>
+    <string name="tutorial_route_long_press_out_title">Liikumine tagasi ühe teekonnapunkti võrra</string>
+    <string name="tutorial_route_long_press_out_body">Pika vajutusega – nupul muudad eelmise teekonnapunkti aktiivseks. Teejuhatamise vidin viitab sellele teekonnapunktile, mis on aktiivne.</string>
+    <string name="tutorial_route_long_press_in_title">Liikumine edasi ühe teekonnapunkti võrra</string>
+    <string name="tutorial_route_long_press_in_body">Pika vajutusega + nupul muudad järgmise teekonnapunkti aktiivseks. Automaatne edenemine teeb selle ära niipea, kui jõuad lähedale, aga saad ka alati käsitsi märkide kohalejõudmise. Automaatset edenemist saad sisse/välja lülitada ja lävendit kohdenada valikust „Menüü“ → „Kaart“.</string>
     <!-- Tutorial: MENU_MAIN group -->
     <string name="tutorial_menu_weather_toggle_title">Ilmaradar</string>
     <string name="tutorial_menu_weather_toggle_body">Lülita ilmaradari kiht sisse või välja.</string>
@@ -125,16 +132,16 @@
     <string name="tutorial_menu_location_search_title">Asukoha otsing</string>
     <string name="tutorial_menu_location_search_body">Otsi aadressi või koha nime nähtava kaardiala piires.</string>
     <string name="tutorial_menu_submenu_map_title">Kaardi alammenüü</string>
-    <string name="tutorial_menu_submenu_map_body">Vali kaardi teema ja kohanda kaardiga seotud seadeid, näiteks keskme nihet.</string>
+    <string name="tutorial_menu_submenu_map_body">Vali kaardi kujundus ja kohanda kaardiga seotud seadistusi, näiteks keskpunkti nihet.</string>
     <string name="tutorial_menu_submenu_weather_title">Ilma alammenüü</string>
-    <string name="tutorial_menu_submenu_weather_body">Lülita tuule/temperatuuri vidin, radari legend ja ajajoon sisse või välja ning kohanda radari läbipaistmatust ja ühikuid.</string>
+    <string name="tutorial_menu_submenu_weather_body">Lülita tuule/temperatuuri vidin sisse või välja, radari legend ja ajajoon sisse või välja ning kohanda radari läbipaistmatust ja ühikuid.</string>
     <string name="tutorial_menu_submenu_system_title">Süsteemi alammenüü</string>
     <string name="tutorial_menu_submenu_system_body">Muuda keelt, vidinate suurusi, ühikuid, ekraani käitumist ja lähtesta vaikeväärtused.</string>
-    <string name="tutorial_menu_submenu_help_title">Abi &amp; teave</string>
-    <string name="tutorial_menu_submenu_help_body">Leia dokumentatsioon, tingimused, muudatuste logi ja esita see juhend uuesti.</string>
+    <string name="tutorial_menu_submenu_help_title">Abi ja teave</string>
+    <string name="tutorial_menu_submenu_help_body">Find documentation, the legal disclaimer, the changelog, and replay this tutorial.</string>
     <!-- MapFabs -->
     <string name="fab_recenter">Keskenda uuesti</string>
-    <string name="fab_retry_failed">Proovi nurjunuid uuesti</string>
+    <string name="fab_retry_failed">Proovi ebaõnnestunuid uuesti</string>
     <string name="cd_recenter_location">Keskenda uuesti asukohale</string>
     <string name="cd_gps_fix_acquired">GPS-signaal saadud</string>
     <string name="cd_waiting_gps_fix">Ootan GPS-signaali</string>
@@ -153,9 +160,9 @@
     <string name="settings_wind_speed_units">Tuulekiiruse ühikud</string>
     <string name="settings_temperature_units">Temperatuuri ühikud</string>
     <string name="settings_weather_widget_size">Ilmavidina suurus</string>
-    <string name="unit_kmh">km/h</string>
-    <string name="unit_mph">mph</string>
-    <string name="unit_knots">kn</string>
+    <string name="unit_kmh">km/t</string>
+    <string name="unit_mph">ml/t</string>
+    <string name="unit_knots">slm</string>
     <string name="unit_celsius">°C</string>
     <string name="unit_fahrenheit">°F</string>
     <string name="unit_kelvin">K</string>
@@ -163,13 +170,15 @@
     <string name="settings_speed_distance_units">Kiiruse/kauguse ühikud</string>
     <string name="settings_metric">Meetermõõdustik</string>
     <string name="settings_imperial">Briti mõõdustik</string>
-    <string name="settings_map_center_offset_portrait">Kaardi keskme nihe (portree)</string>
-    <string name="settings_map_center_offset_landscape">Kaardi keskme nihe (rõhtpaigutus)</string>
+    <string name="settings_map_center_offset_portrait">Kaardi keskme nihe (püstvaade)</string>
+    <string name="settings_map_center_offset_landscape">Kaardi keskme nihe (rõhtvaade)</string>
+    <string name="settings_map_center_offset_car">Map Center Offset (Car)</string>
     <string name="settings_places_icon_opacity">Kohtade ikooni läbipaistmatus</string>
-    <string name="theme_current">Teema: %s</string>
-    <string name="action_choose_theme">Vali teema</string>
+    <string name="settings_ring_opacity">Range Ring Opacity</string>
+    <string name="theme_current">Kujundus: %s</string>
+    <string name="action_choose_theme">Vali kujundus</string>
     <!-- System settings -->
-    <string name="settings_display">Kuva</string>
+    <string name="settings_display">Ekraanivaade</string>
     <string name="settings_status_icon_opacity">Olekuikooni läbipaistmatus</string>
     <string name="settings_speedometer_size">Spidomeetri suurus</string>
     <string name="settings_compass_size">Kompassi suurus</string>
@@ -177,15 +186,15 @@
     <string name="settings_misc">Muu</string>
     <string name="settings_keep_screen_on">Hoia ekraan sees</string>
     <string name="settings_language">Keel</string>
-    <string name="language_system_default">Süsteemi vaikeseade</string>
+    <string name="language_system_default">Süsteemi vaikimisi keel</string>
     <!-- Theme selector -->
-    <string name="theme_map_theme">Kaardi teema</string>
+    <string name="theme_map_theme">Kaardi stiil</string>
     <string name="theme_auto">Automaatne</string>
     <string name="theme_customize_maputnik">Kohanda Maputnikus</string>
-    <string name="theme_overwrite_custom_light">Kirjuta kohandatud hele üle</string>
-    <string name="theme_use_as_custom_light_base">Kasuta kohandatud heleda alusena</string>
-    <string name="theme_overwrite_custom_dark">Kirjuta kohandatud tume üle</string>
-    <string name="theme_use_as_custom_dark_base">Kasuta kohandatud tumeda alusena</string>
+    <string name="theme_overwrite_custom_light">Kirjuta kohandatud hele kujundus üle</string>
+    <string name="theme_use_as_custom_light_base">Kasuta kohandatud heledat kujundust alusena</string>
+    <string name="theme_overwrite_custom_dark">Kirjuta kohandatud tume kujundus üle</string>
+    <string name="theme_use_as_custom_dark_base">Kasuta kohandatud tumedat kujundust alusena</string>
     <string name="theme_use_in_auto_mode">Kasuta automaatrežiimis</string>
     <string name="theme_action_edit">Muuda</string>
     <string name="theme_action_save">Salvesta</string>
@@ -193,20 +202,20 @@
     <string name="theme_action_share">Jaga</string>
     <string name="theme_action_delete">Kustuta</string>
     <string name="cd_edit_colors">Muuda värve</string>
-    <string name="cd_save_json_downloads">Salvesta JSON allalaadimistesse</string>
+    <string name="cd_save_json_downloads">Salvesta JSON-failina allalaadimiste kausta</string>
     <string name="cd_open_maputnik">Ava Maputnik</string>
-    <string name="cd_delete_custom_theme">Kustuta kohandatud teema</string>
-    <string name="theme_invalid_file">Vigane teemafail</string>
+    <string name="cd_delete_custom_theme">Kustuta kohandatud kujundus</string>
+    <string name="theme_invalid_file">Vigane kujundusfail</string>
     <string name="theme_saved_to_downloads">Salvestatud kausta Downloads/%s</string>
-    <string name="theme_save_failed">Salvestamine nurjus</string>
-    <string name="theme_export">Ekspordi teema</string>
+    <string name="theme_save_failed">Salvestamine ei õnnestunud</string>
+    <string name="theme_export">Ekspordi kujundus</string>
     <!-- Color editor -->
-    <string name="color_editor_create_title">Loo %s teema</string>
-    <string name="color_editor_no_theme">%1$s teemat veel ei ole. Kas luua see teema %2$s põhjal? Võid ka teemavalijast JSON-faili importida.</string>
-    <string name="color_editor_create_from">Loo teemast %s</string>
+    <string name="color_editor_create_title">Loo kujundus: %s</string>
+    <string name="color_editor_no_theme">%1$s kujundust veel ei ole. Kas loome selle kujunduse %2$s põhjal? Võid ka kujunduste valijast JSON-faili importida.</string>
+    <string name="color_editor_create_from">Loo kujundusest %s</string>
     <string name="color_editor_edit_colors">Muuda värve: %s</string>
     <string name="color_editor_preview">Eelvaade</string>
-    <string name="color_editor_hex">Hex</string>
+    <string name="color_editor_hex">Heks</string>
     <string name="cd_collapse">Ahenda</string>
     <string name="cd_expand">Laienda</string>
     <!-- POI search dialog -->
@@ -220,34 +229,34 @@
     <string name="poi_count">%1$d / %2$d</string>
     <string name="action_search_visible_area">Otsi nähtavalt alalt</string>
     <!-- Auto-advance -->
-    <string name="settings_auto_advance_toggle">Auto-advance to next waypoint</string>
-    <string name="settings_auto_advance_threshold">Advance when within</string>
-    <string name="threshold_meters_format">%1$d m</string>
-    <string name="threshold_yards_format">%1$d yd</string>
+    <string name="settings_auto_advance_toggle">Liigu automaatselt järgmise teekonnapunktini</string>
+    <string name="settings_auto_advance_threshold">Suundu, kui oled</string>
+    <string name="threshold_meters_format">%1$d meetri piires</string>
+    <string name="threshold_yards_format">%1$d jardi piires</string>
     <!-- Route editor -->
-    <string name="route_editor_title">Route</string>
-    <string name="route_stop_count_plural">%1$d stops</string>
-    <string name="action_clear_route_confirm">Remove all waypoints?</string>
-    <string name="cd_drag_handle">Drag to reorder</string>
-    <string name="cd_set_active">Set as active</string>
-    <string name="cd_remove_waypoint">Remove waypoint</string>
+    <string name="route_editor_title">Teekond</string>
+    <string name="route_stop_count_plural">%1$d peatust</string>
+    <string name="action_clear_route_confirm">Kas eemaldad kõik teekonnapunktid?</string>
+    <string name="cd_drag_handle">Järjekorra muutmiseks lohista</string>
+    <string name="cd_set_active">Määra aktiivseks</string>
+    <string name="cd_remove_waypoint">Eemalda teekonnapunkt</string>
     <!-- Tapped POI popup -->
-    <string name="action_navigate_here">Navigeeri siia</string>
-    <string name="action_insert_before">Insert before %1$s</string>
-    <string name="action_add_after">Add after %1$s</string>
-    <string name="action_add_to_start">Add to start</string>
-    <string name="action_insert_before_final">Insert before final stop</string>
-    <string name="action_add_to_end">Add to end</string>
-    <string name="action_replace_waypoint">Replace %1$s</string>
-    <string name="action_replace_last">Replace last stop</string>
-    <string name="action_more_options">More options</string>
-    <string name="waypoint_unnamed">Waypoint %1$d</string>
+    <string name="action_navigate_here">Suundu siia</string>
+    <string name="action_insert_before">Lisa enne: %1$s</string>
+    <string name="action_add_after">Lisa peale: %1$s</string>
+    <string name="action_add_to_start">Lisa algusesse</string>
+    <string name="action_insert_before_final">Lisa lõpp-punkti ette</string>
+    <string name="action_add_to_end">Lisa lõppu</string>
+    <string name="action_replace_waypoint">Asendab: %1$s</string>
+    <string name="action_replace_last">Asendab viimase peatuse</string>
+    <string name="action_more_options">Lisavalikud</string>
+    <string name="waypoint_unnamed">Teekonnapunkt: %1$d</string>
     <string name="waypoint_numbered">#%1$d %2$s</string>
     <string name="cd_close">Sulge</string>
     <!-- Nav widget -->
-    <string name="cd_direction_to_target">Suund sihtasukoha poole</string>
-    <string name="cd_prev_waypoint">Previous waypoint</string>
-    <string name="cd_next_waypoint">Next waypoint</string>
+    <string name="cd_direction_to_target">Suund sihtkoha poole</string>
+    <string name="cd_prev_waypoint">Eelmine teekonnapunkt</string>
+    <string name="cd_next_waypoint">Järgmine teekonnapunkt</string>
     <!-- Changelog sheets -->
     <string name="changelog_whats_new">Mis on uut</string>
     <string name="changelog_title">Muudatuste logi</string>
@@ -268,7 +277,7 @@
     <string name="legend_detail_title">Radari legend</string>
     <string name="legend_detail_label">Silt</string>
     <string name="legend_detail_dbz">dBZ</string>
-    <string name="legend_detail_mmh">mm/h</string>
+    <string name="legend_detail_mmh">mm/t</string>
     <string name="legend_detail_rain">Vihm</string>
     <string name="legend_detail_hail">Rahe</string>
     <string name="legend_detail_snow">Lumi</string>
@@ -284,10 +293,65 @@
     <string name="legend_detail_moderate_snow">Mõõdukas lumesadu</string>
     <string name="legend_detail_heavy_snow">Tugev lumesadu</string>
     <!-- Speed readout -->
-    <string name="speed_unit_kmh">km/h</string>
-    <string name="speed_unit_mph">mph</string>
+    <string name="speed_unit_kmh">km/t</string>
+    <string name="speed_unit_mph">ml/t</string>
+    <!-- Wind speed units (shared by phone widget + Android Auto) -->
+    <string name="wind_unit_kmh">km/h</string>
+    <string name="wind_unit_mph">mph</string>
+    <string name="wind_unit_kn">kn</string>
+    <!-- Label below the weather widget wind arrow (phone + Android Auto) -->
+    <string name="wind_label">Wind</string>
+    <!-- 16-point compass directions (wind-from direction on the car weather pane) -->
+    <string name="compass_n">N</string>
+    <string name="compass_nne">NNE</string>
+    <string name="compass_ne">NE</string>
+    <string name="compass_ene">ENE</string>
+    <string name="compass_e">E</string>
+    <string name="compass_ese">ESE</string>
+    <string name="compass_se">SE</string>
+    <string name="compass_sse">SSE</string>
+    <string name="compass_s">S</string>
+    <string name="compass_ssw">SSW</string>
+    <string name="compass_sw">SW</string>
+    <string name="compass_wsw">WSW</string>
+    <string name="compass_w">W</string>
+    <string name="compass_wnw">WNW</string>
+    <string name="compass_nw">NW</string>
+    <string name="compass_nnw">NNW</string>
     <!-- Weather widget -->
     <string name="cd_wind_direction">Tuule suund</string>
+    <string name="weather_unavailable">Weather\nUnavailable</string>
+    <string name="cd_weather_unavailable">Weather unavailable</string>
+    <!-- WMO weather interpretation codes (Open-Meteo weather_code) -->
+    <string name="wmo_0">Clear sky</string>
+    <string name="wmo_1">Mainly clear</string>
+    <string name="wmo_2">Partly cloudy</string>
+    <string name="wmo_3">Overcast</string>
+    <string name="wmo_45">Fog</string>
+    <string name="wmo_48">Depositing rime fog</string>
+    <string name="wmo_51">Light drizzle</string>
+    <string name="wmo_53">Moderate drizzle</string>
+    <string name="wmo_55">Dense drizzle</string>
+    <string name="wmo_56">Light freezing drizzle</string>
+    <string name="wmo_57">Dense freezing drizzle</string>
+    <string name="wmo_61">Slight rain</string>
+    <string name="wmo_63">Moderate rain</string>
+    <string name="wmo_65">Heavy rain</string>
+    <string name="wmo_66">Light freezing rain</string>
+    <string name="wmo_67">Heavy freezing rain</string>
+    <string name="wmo_71">Slight snow</string>
+    <string name="wmo_73">Moderate snow</string>
+    <string name="wmo_75">Heavy snow</string>
+    <string name="wmo_77">Snow grains</string>
+    <string name="wmo_80">Slight rain showers</string>
+    <string name="wmo_81">Moderate rain showers</string>
+    <string name="wmo_82">Violent rain showers</string>
+    <string name="wmo_85">Slight snow showers</string>
+    <string name="wmo_86">Heavy snow showers</string>
+    <string name="wmo_95">Thunderstorm</string>
+    <string name="wmo_96">Thunderstorm with slight hail</string>
+    <string name="wmo_99">Thunderstorm with heavy hail</string>
+    <string name="wmo_unknown">Unknown</string>
     <!-- POI category labels -->
     <string name="poi_gas_station">Tankla</string>
     <string name="poi_ev_charging">Elektriauto laadimine</string>
@@ -344,11 +408,47 @@
     <string name="color_category_label_text">Sildid (tekst)</string>
     <string name="color_category_label_halo">Sildid (halo)</string>
     <!-- Custom theme import errors -->
-    <string name="theme_import_error_open_failed">Valitud faili ei saanud avada.</string>
-    <string name="theme_import_error_read_failed">Valitud faili ei saanud lugeda.</string>
+    <string name="theme_import_error_open_failed">Valitud faili avamine ei õnnestunud.</string>
+    <string name="theme_import_error_read_failed">Valitud faili lugemine ei õnnestunud.</string>
     <string name="theme_import_error_not_json">Pole kehtiv JSON.</string>
     <string name="theme_import_error_unsupported_version">Stiiliversioon puudub või pole toetatud (oodati 8, saadi %1$s). Veendu, et ekspordid Maputnikust MapLibre GL-i stiili.</string>
-    <string name="theme_import_error_missing_layers">Stiilil puudub nõutav väli \'layers\'.</string>
-    <string name="theme_import_error_missing_sources">Stiilil puudub nõutav väli \'sources\'.</string>
-    <string name="theme_import_error_generic">Import nurjus.</string>
+    <string name="theme_import_error_missing_layers">Stiilil puudub nõutav väli „layers“.</string>
+    <string name="theme_import_error_missing_sources">Stiilil puudub nõutav väli „sources“.</string>
+    <string name="theme_import_error_generic">Importimine ei õnnestunud.</string>
+    <!-- Android Auto (car) UI -->
+    <string name="car_home_title">RoadTripRadar</string>
+    <string name="car_action_play">Play</string>
+    <string name="car_action_pause">Pause</string>
+    <string name="car_action_settings">Settings</string>
+    <string name="car_action_pois">Places</string>
+    <string name="car_action_menu">Menu</string>
+    <string name="car_action_recenter">Recenter</string>
+    <string name="car_poi_title">Places</string>
+    <string name="car_poi_utilities_title">Places · More</string>
+    <string name="car_poi_status">Status</string>
+    <string name="car_poi_max_reached">(max 5)</string>
+    <string name="car_poi_search">Search area</string>
+    <string name="car_poi_clear">Clear</string>
+    <string name="car_poi_retry">Retry failed</string>
+    <string name="car_poi_loading">Loading… (%1$d found)</string>
+    <string name="car_poi_failed">Some areas failed (%1$d found)</string>
+    <string name="car_poi_ready">Ready (%1$d found)</string>
+    <string name="car_poi_no_map">Open the map on your phone first</string>
+    <string name="car_poi_idle">Idle (%1$d found)</string>
+    <string name="car_search_title">Search</string>
+    <string name="car_search_hint">Search for a place</string>
+    <string name="car_search_no_results">No results</string>
+    <string name="car_search_add_start">Add as start</string>
+    <string name="car_search_add_before_active">Add before active</string>
+    <string name="car_search_add_end">Add to end</string>
+    <string name="car_search_replace_active">Replace active</string>
+    <string name="car_settings_title">Settings</string>
+    <string name="car_settings_metric">Metric units</string>
+    <string name="car_settings_wind_unit">Wind unit</string>
+    <string name="car_settings_temp_unit">Temperature unit</string>
+    <string name="car_settings_keep_screen_on">Keep screen on</string>
+    <string name="car_settings_auto_advance">Auto-advance waypoints</string>
+    <string name="car_settings_threshold">Auto-advance distance</string>
+    <string name="car_terms_not_accepted">Disclaimer not accepted</string>
+    <string name="car_terms_message">Please open RoadTripRadar on your phone and accept the Legal Disclaimer before using it on the car.</string>
 </resources>
