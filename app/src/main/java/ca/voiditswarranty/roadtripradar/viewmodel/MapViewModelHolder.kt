@@ -1,10 +1,9 @@
-package ca.voiditswarranty.roadtripradar.car
+package ca.voiditswarranty.roadtripradar.viewmodel
 
 import android.content.Context
 import ca.voiditswarranty.roadtripradar.data.CustomThemeRepository
 import ca.voiditswarranty.roadtripradar.data.OpenMeteoRepository
 import ca.voiditswarranty.roadtripradar.data.PreferencesRepository
-import ca.voiditswarranty.roadtripradar.viewmodel.MapViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -23,7 +22,7 @@ import kotlinx.coroutines.SupervisorJob
  * delegates here so there is exactly one instance per process regardless of which surface
  * spins it up first.
  */
-object CarViewModelHolder {
+object MapViewModelHolder {
     val appScope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     @Volatile

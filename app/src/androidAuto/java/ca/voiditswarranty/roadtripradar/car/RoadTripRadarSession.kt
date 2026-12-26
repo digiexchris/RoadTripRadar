@@ -7,6 +7,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import ca.voiditswarranty.roadtripradar.car.screens.CarNavMapScreen
 import ca.voiditswarranty.roadtripradar.viewmodel.MapViewModel
+import ca.voiditswarranty.roadtripradar.viewmodel.MapViewModelHolder
 
 /**
  * Car UI session. The host creates one session per projection and asks for the root
@@ -26,7 +27,7 @@ class RoadTripRadarSession : Session() {
     private var carMapScreen: CarNavMapScreen? = null
 
     private val vm: MapViewModel
-        get() = CarViewModelHolder.ensureInitialized(carContext.applicationContext)
+        get() = MapViewModelHolder.ensureInitialized(carContext.applicationContext)
 
     override fun onCreateScreen(intent: Intent): Screen {
         if (!countedActive) {

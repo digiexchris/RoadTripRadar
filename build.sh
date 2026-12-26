@@ -9,19 +9,22 @@ INSTALL=false
 RUN=false
 SIGN=true
 DEV=false
+GRADLE_FLAGS=()
 
 usage() {
-    echo "Usage: $0 [--dev] [--install] [--run]"
+    echo "Usage: $0 [--dev] [--install] [--run] [--android-auto]"
     echo "  (default)  Release APK + AAB, optional signing"
     echo "  --dev      Debug APK only (no AAB, no release signing)"
     echo "  --install  adb install the built APK (see install.sh)"
     echo "  --run      With --install, launch the app after install"
+    echo "  --android-auto  Include Android Auto support (off by default; see gradle.properties)"
 }
 
 for arg in "$@"; do
     case "$arg" in
         --dev) DEV=true ;;
         --install) INSTALL=true ;;
+        --android-auto) GRADLE_FLAGS+=(-Prtr.androidAuto=true) ;;
         --run)
             RUN=true
             INSTALL=true
@@ -74,7 +77,7 @@ git submodule update --init
 
 if [ "$DEV" = true ]; then
     echo "=== Building debug APK ==="
-    ./gradlew assembleDebug --no-configuration-cache
+    ./gradlew assembleDebug --no-configuration-cache ${GRADLE_FLAGS[@]+"${GRADLE_FLAGS[@]}"}
 
     APK=$(find app/build/outputs/apk/debug -name '*.apk' | head -1)
     if [ -z "$APK" ] || [ ! -f "$APK" ]; then
@@ -101,10 +104,10 @@ if [ "$DEV" = true ]; then
 fi
 
 echo "=== Building release APK ==="
-./gradlew assembleRelease --no-configuration-cache
+./gradlew assembleRelease --no-configuration-cache ${GRADLE_FLAGS[@]+"${GRADLE_FLAGS[@]}"}
 
 echo "=== Building release AAB ==="
-./gradlew bundleRelease --no-configuration-cache
+./gradlew bundleRelease --no-configuration-cache ${GRADLE_FLAGS[@]+"${GRADLE_FLAGS[@]}"}
 
 APK=$(find app/build/outputs/apk/release -name '*.apk' ! -name 'RoadTripRadar-*.apk' | head -1)
 AAB=$(find app/build/outputs/bundle/release -name '*.aab' ! -name 'RoadTripRadar-*.aab' | head -1)

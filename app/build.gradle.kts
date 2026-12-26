@@ -4,6 +4,14 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+// Android Auto is feature-flagged out of the build until it can pass Google's
+// review (see .claude/skills/run-car-dhu/SKILL.md). Off by default, so release,
+// CI and F-Droid builds contain no car code, car library or Android Auto
+// manifest entries. Turn it on with -Prtr.androidAuto=true, or
+// rtr.androidAuto=true in ~/.gradle/gradle.properties.
+val androidAuto = providers.gradleProperty("rtr.androidAuto")
+    .map { it.toBoolean() }.getOrElse(false)
+
 android {
     namespace = "ca.voiditswarranty.roadtripradar"
     compileSdk {
@@ -20,6 +28,7 @@ android {
         versionName = "1.15.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("boolean", "ANDROID_AUTO", androidAuto.toString())
     }
 
     buildTypes {
@@ -58,6 +67,20 @@ android {
         }
     }
 
+}
+
+// The car code, resources, manifest entries and tests live outside src/main and
+// src/test, and are added to every variant only when the flag is on.
+if (androidAuto) {
+    androidComponents {
+        onVariants { variant ->
+            variant.sources.java?.addStaticSourceDirectory("src/androidAuto/java")
+            variant.sources.res?.addStaticSourceDirectory("src/androidAuto/res")
+            variant.sources.manifests.addStaticManifestFile("src/androidAuto/AndroidManifest.xml")
+            (variant as? com.android.build.api.variant.HasUnitTest)?.unitTest?.sources?.java
+                ?.addStaticSourceDirectory("src/testAndroidAuto/java")
+        }
+    }
 }
 
 val syncMakiIcons by tasks.registering(Sync::class) {
@@ -125,9 +148,11 @@ dependencies {
     implementation(libs.spatialk.turf)
     implementation(libs.androidsvg)
     implementation(libs.kotlinx.serialization.json)
-    implementation(libs.androidx.car.app)
-    implementation(libs.androidx.car.app.projected)
-    testImplementation(libs.androidx.car.app.testing)
+    if (androidAuto) {
+        implementation(libs.androidx.car.app)
+        implementation(libs.androidx.car.app.projected)
+        testImplementation(libs.androidx.car.app.testing)
+    }
     testImplementation(libs.junit)
     testImplementation(libs.okhttp)
     testImplementation(libs.okhttp.mockwebserver)

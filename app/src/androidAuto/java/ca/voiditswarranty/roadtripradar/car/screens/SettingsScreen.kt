@@ -10,7 +10,7 @@ import androidx.car.app.model.ParkedOnlyOnClickListener
 import androidx.car.app.model.Row
 import androidx.car.app.model.Toggle
 import ca.voiditswarranty.roadtripradar.R
-import ca.voiditswarranty.roadtripradar.car.CarViewModelHolder
+import ca.voiditswarranty.roadtripradar.viewmodel.MapViewModelHolder
 import ca.voiditswarranty.roadtripradar.car.nextCycle
 import ca.voiditswarranty.roadtripradar.model.PrefsDefaults
 import ca.voiditswarranty.roadtripradar.ui.tempUnitSymbol
@@ -23,7 +23,7 @@ import ca.voiditswarranty.roadtripradar.ui.windUnitLabel
  */
 class SettingsScreen(carContext: CarContext) : BaseCarScreen(
     carContext,
-    CarViewModelHolder.ensureInitialized(carContext.applicationContext),
+    MapViewModelHolder.ensureInitialized(carContext.applicationContext),
 ) {
 
     override fun buildTemplate(): ListTemplate {
@@ -125,7 +125,7 @@ class SettingsScreen(carContext: CarContext) : BaseCarScreen(
 /** Parked-only message directing the user to accept terms on the phone app. */
 class TermsMessageScreen(carContext: CarContext) : BaseCarScreen(
     carContext,
-    CarViewModelHolder.ensureInitialized(carContext.applicationContext),
+    MapViewModelHolder.ensureInitialized(carContext.applicationContext),
 ) {
     override fun buildTemplate(): MessageTemplate {
         return MessageTemplate.Builder(carContext.getString(R.string.car_terms_message))

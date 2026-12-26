@@ -9,6 +9,12 @@ Drives the **Android Auto Desktop Head Unit (DHU)** against a `google_apis`
 emulator so the RoadTripRadar **car surface** (the `CarAppService` in
 `app/src/main/java/.../car/`) renders in a desktop window.
 
+> **Android Auto is built out by default (since 2026-12-26).** The car code
+> lives in `app/src/androidAuto/` (tests in `app/src/testAndroidAuto/`) and is
+> only compiled with `-Prtr.androidAuto=true` (or `./build.sh --android-auto`).
+> Without it the app has no CarAppService and never appears on a head unit.
+> Every Gradle command below needs that flag.
+
 ## Real phone (Google's supported way — prefer this)
 
 Google only documents the DHU with a **physical phone** running Android Auto
@@ -119,7 +125,7 @@ signal.
 - The RoadTripRadar debug APK installed on the emulator so the car surface
   appears in the AA app list:
   ```bash
-  ./gradlew :app:assembleDebug
+  ./gradlew -Prtr.androidAuto=true :app:assembleDebug
   $ANDROID_HOME/platform-tools/adb install -r app/build/outputs/apk/debug/app-debug.apk
   ```
 
@@ -305,7 +311,7 @@ DISPLAY=${DISPLAY:-:0} xwd -root -silent | convert xwd:- shots/dhu-window.png
 The car surface has its own unit tests (Robolectric, `TestCarContext`):
 
 ```bash
-./gradlew :app:testDebugUnitTest --tests "ca.voiditswarranty.roadtripradar.car.*"
+./gradlew -Prtr.androidAuto=true :app:testDebugUnitTest --tests "ca.voiditswarranty.roadtripradar.car.*"
 ```
 
 The DHU is for visual/integration verification of the running car

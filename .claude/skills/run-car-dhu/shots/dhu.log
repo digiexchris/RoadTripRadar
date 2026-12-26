@@ -35,3 +35,8 @@ ssl state=TLS client process_change_cipher_spec -1
 ssl state=SSL negotiation finished successfully 1
 SSL version=TLSv1.2 Cipher name=ECDHE-RSA-AES128-GCM-SHA256
 Verify returned: ok
+Android Auto - Desktop Head Unit
+  Build: 2022-12-15-495552137
+  Version: 2.1-linux
+
+

@@ -73,7 +73,7 @@ class MapViewModel(
      * Optional externally-supplied [CoroutineScope]. When null (the phone Activity
      * path), polling/launch run on [viewModelScope] and are cancelled when the
      * Activity destroys the ViewModel. When supplied (the Android Auto path via
-     * [ca.voiditswarranty.roadtripradar.car.CarViewModelHolder]), they run on an
+     * [ca.voiditswarranty.roadtripradar.viewmodel.MapViewModelHolder]), they run on an
      * app-scoped supervisor scope so they survive Activity destruction while the
      * car Session is alive.
      */

@@ -23,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import ca.voiditswarranty.roadtripradar.BuildConfig
 import ca.voiditswarranty.roadtripradar.R
 import ca.voiditswarranty.roadtripradar.model.MapStyle
 import ca.voiditswarranty.roadtripradar.ui.tutorial.TutorialAnchors
@@ -136,26 +137,29 @@ fun MapDrawerSettingsContent(
             )
         }
 
-        Column(
-            modifier = Modifier.tutorialAnchor(TutorialAnchors.MAP_SETTING_CENTER_OFFSET_CAR),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
+        // Android Auto only: hidden when Android Auto is built out.
+        if (BuildConfig.ANDROID_AUTO) {
+            Column(
+                modifier = Modifier.tutorialAnchor(TutorialAnchors.MAP_SETTING_CENTER_OFFSET_CAR),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                Text(stringResource(R.string.settings_map_center_offset_car), style = MaterialTheme.typography.titleSmall)
-                Text(
-                    "${(vm.mapCenterOffsetCarFraction * 100).toInt()}%",
-                    style = MaterialTheme.typography.bodyMedium,
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(stringResource(R.string.settings_map_center_offset_car), style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        "${(vm.mapCenterOffsetCarFraction * 100).toInt()}%",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+                GloveFriendlySlider(
+                    value = vm.mapCenterOffsetCarFraction,
+                    onValueChange = { vm.updateMapCenterOffsetCarFraction(it) },
+                    onValueChangeFinished = { vm.saveMapCenterOffsetCarFraction() },
+                    valueRange = 0f..1f,
                 )
             }
-            GloveFriendlySlider(
-                value = vm.mapCenterOffsetCarFraction,
-                onValueChange = { vm.updateMapCenterOffsetCarFraction(it) },
-                onValueChangeFinished = { vm.saveMapCenterOffsetCarFraction() },
-                valueRange = 0f..1f,
-            )
         }
 
         Column(

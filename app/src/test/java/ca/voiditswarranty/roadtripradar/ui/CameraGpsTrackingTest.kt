@@ -1,7 +1,7 @@
 package ca.voiditswarranty.roadtripradar.ui
 
 import androidx.test.core.app.ApplicationProvider
-import ca.voiditswarranty.roadtripradar.car.CarViewModelHolder
+import ca.voiditswarranty.roadtripradar.viewmodel.MapViewModelHolder
 import ca.voiditswarranty.roadtripradar.data.InsertPosition
 import ca.voiditswarranty.roadtripradar.data.WaypointSource
 import ca.voiditswarranty.roadtripradar.viewmodel.MapViewModel
@@ -30,7 +30,7 @@ import org.robolectric.annotation.Config
  *   `PreferencesRepository` (called every ~15s from the phone surface).
  * - `userPositionForSearch` — public mutable scratch field for search.
  *
- * The VM is constructed via the process-wide [CarViewModelHolder] singleton
+ * The VM is constructed via the process-wide [MapViewModelHolder] singleton
  * (same path as `MapViewModelFactory`). Pinned to SDK 33 because the real VM
  * registers a default network callback in `init` that Robolectric 4.16.1's
  * `ConnectivityManager` shadow only implements on SDK 33.
@@ -42,7 +42,7 @@ class CameraGpsTrackingTest {
     private val context
         get() = ApplicationProvider.getApplicationContext<android.content.Context>()
 
-    private fun vm(): MapViewModel = CarViewModelHolder.ensureInitialized(context)
+    private fun vm(): MapViewModel = MapViewModelHolder.ensureInitialized(context)
 
     /**
      * Reset the GPS-camera-related state between tests. The VM is a process-wide

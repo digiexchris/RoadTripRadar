@@ -1,4 +1,4 @@
-package ca.voiditswarranty.roadtripradar.car
+package ca.voiditswarranty.roadtripradar.viewmodel
 
 import androidx.test.core.app.ApplicationProvider
 import kotlinx.coroutines.CoroutineScope
@@ -15,7 +15,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * Tests for [CarViewModelHolder] — the process-wide singleton holder for the
+ * Tests for [MapViewModelHolder] — the process-wide singleton holder for the
  * shared [ca.voiditswarranty.roadtripradar.viewmodel.MapViewModel]. The phone
  * Activity and the Android Auto car [androidx.car.app.Session] both go through
  * this holder so the continuous polling work (Open-Meteo, RainViewer, POI
@@ -40,7 +40,7 @@ import org.robolectric.annotation.Config
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [33])
-class CarViewModelHolderTest {
+class MapViewModelHolderTest {
 
     private val context get() = ApplicationProvider.getApplicationContext<android.content.Context>()
 
@@ -48,7 +48,7 @@ class CarViewModelHolderTest {
     fun ensureInitialized_firstCallReturnsNonNull() {
         // Sanity: the holder returns a real MapViewModel. (Subsequent tests
         // assert identity across calls; this one only checks non-null.)
-        val vm = CarViewModelHolder.ensureInitialized(context)
+        val vm = MapViewModelHolder.ensureInitialized(context)
         assertNotNull(vm)
     }
 
@@ -58,8 +58,8 @@ class CarViewModelHolderTest {
         // or car Session) calls `ensureInitialized` first, every later call
         // gets the same instance. A regression that resets `vm` on every
         // call would silently double the polling work.
-        val first = CarViewModelHolder.ensureInitialized(context)
-        val second = CarViewModelHolder.ensureInitialized(context)
+        val first = MapViewModelHolder.ensureInitialized(context)
+        val second = MapViewModelHolder.ensureInitialized(context)
         assertSame(
             "sequential ensureInitialized calls must return the same MapViewModel",
             first,
@@ -72,9 +72,9 @@ class CarViewModelHolderTest {
         // Belt-and-suspenders: a future "reset on each call" regression would
         // fail this even if two-call versions pass (e.g. via memoization at
         // depth 1).
-        val a = CarViewModelHolder.ensureInitialized(context)
-        val b = CarViewModelHolder.ensureInitialized(context)
-        val c = CarViewModelHolder.ensureInitialized(context)
+        val a = MapViewModelHolder.ensureInitialized(context)
+        val b = MapViewModelHolder.ensureInitialized(context)
+        val c = MapViewModelHolder.ensureInitialized(context)
         assertSame(a, b)
         assertSame(b, c)
     }
@@ -87,11 +87,11 @@ class CarViewModelHolderTest {
         // `Dispatchers.Unconfined` is fine here because we just want the
         // holder's `synchronized` block to be exercised — not real parallelism.
         val parallelism = 32
-        val first = CarViewModelHolder.ensureInitialized(context)
+        val first = MapViewModelHolder.ensureInitialized(context)
         val results = runBlocking {
             val scope = CoroutineScope(Dispatchers.Unconfined)
             (1..parallelism)
-                .map { scope.async { CarViewModelHolder.ensureInitialized(context) } }
+                .map { scope.async { MapViewModelHolder.ensureInitialized(context) } }
                 .awaitAll()
         }
         // Every concurrent result must be the same instance as the seed and
@@ -120,8 +120,8 @@ class CarViewModelHolderTest {
         // CoroutineScope instance (it's a `val` on the object, so this is a
         // trivial identity check, but pinning the contract here documents
         // that callers can rely on a single shared scope).
-        val a = CarViewModelHolder.appScope
-        val b = CarViewModelHolder.appScope
+        val a = MapViewModelHolder.appScope
+        val b = MapViewModelHolder.appScope
         assertSame(a, b)
     }
 }

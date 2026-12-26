@@ -36,7 +36,7 @@ import org.robolectric.annotation.Config
  * `intrinsicallyDark` contract for every enum value.
  *
  * The VM is constructed directly (not via `MapViewModelFactory`) to avoid the
- * process-wide `CarViewModelHolder` singleton leaking state between tests — same pattern
+ * process-wide `MapViewModelHolder` singleton leaking state between tests — same pattern
  * as `BaseCarScreenTest`.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -45,7 +45,7 @@ class MapStyleSwitchingTest {
 
     private val context get() = ApplicationProvider.getApplicationContext<android.content.Context>()
 
-    /** Fresh VM per test — bypasses the `CarViewModelHolder` singleton. */
+    /** Fresh VM per test — bypasses the `MapViewModelHolder` singleton. */
     private fun freshVm(): MapViewModel = MapViewModel(
         appContext = context,
         prefsRepo = PreferencesRepository(context),

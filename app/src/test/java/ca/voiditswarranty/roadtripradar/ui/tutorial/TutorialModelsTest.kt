@@ -1,5 +1,6 @@
 package ca.voiditswarranty.roadtripradar.ui.tutorial
 
+import ca.voiditswarranty.roadtripradar.BuildConfig
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -31,8 +32,16 @@ class TutorialModelsTest {
     }
 
     @Test
-    fun mapSettingsTutorialSteps_has9Steps() {
-        assertEquals(9, MAP_SETTINGS_TUTORIAL_STEPS.size)
+    fun mapSettingsTutorialSteps_has9StepsWithAndroidAuto_8Without() {
+        assertEquals(if (BuildConfig.ANDROID_AUTO) 9 else 8, MAP_SETTINGS_TUTORIAL_STEPS.size)
+    }
+
+    @Test
+    fun mapSettingsTutorialSteps_carOffsetStepOnlyWithAndroidAuto() {
+        val hasCarStep = MAP_SETTINGS_TUTORIAL_STEPS.any {
+            it.anchorId == TutorialAnchors.MAP_SETTING_CENTER_OFFSET_CAR
+        }
+        assertEquals(BuildConfig.ANDROID_AUTO, hasCarStep)
     }
 
     // -------- stepsFor dispatcher --------

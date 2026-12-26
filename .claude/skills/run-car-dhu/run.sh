@@ -935,5 +935,5 @@ Handy commands:
 If the DHU window shows the AA launcher, tap the RoadTripRadar entry to load
 the car surface (CarAppService). The app's car package is
 ca.voiditswarranty.roadtripradar.debug (debug build) — it must be installed
-on the emulator first (./gradlew :app:assembleDebug && $ADB install -r app/build/outputs/apk/debug/app-debug.apk).
+on the emulator first (./gradlew -Prtr.androidAuto=true :app:assembleDebug && $ADB install -r app/build/outputs/apk/debug/app-debug.apk).
 EOF
