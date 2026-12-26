@@ -10,6 +10,7 @@
     <string name="action_share">分享</string>
     <string name="action_ok">确定</string>
     <string name="action_decline">拒绝</string>
+    <string name="action_dont_show_again">Don\'t Show Again</string>
     <string name="action_accept">接受</string>
     <string name="action_got_it">知道了</string>
     <string name="action_back">返回</string>
@@ -52,6 +53,7 @@
     <string name="menu_weather">天气</string>
     <string name="menu_system">系统</string>
     <string name="menu_help">帮助</string>
+    <string name="action_support_project">Support The Project</string>
     <string name="menu_help_info">帮助与信息</string>
     <!-- Weather toggles -->
     <string name="action_wind_temp_off">风速和温度关闭</string>
@@ -63,7 +65,8 @@
     <!-- Help page -->
     <string name="help_documentation_info">完整文档和法律信息可通过下方按钮查看。</string>
     <string name="help_show_tutorial">显示教程</string>
-    <string name="help_terms">条款和条件</string>
+    <string name="help_terms">Legal Disclaimer</string>
+    <string name="help_safety">Safety Notice</string>
     <string name="help_radar_legend">雷达图例</string>
     <string name="help_documentation">文档</string>
     <string name="help_privacy_policy">隐私政策</string>
@@ -102,8 +105,12 @@
     <string name="tutorial_map_setting_center_offset_portrait_body">垂直保持地图在屏幕下方多远。 更高的值在顶部留下更多的空空间，当nav 小部件排在底部时有用。</string>
     <string name="tutorial_map_setting_center_offset_landscape_title">地图中心偏移(横屏)</string>
     <string name="tutorial_map_setting_center_offset_landscape_body">与您的手机正在旁边时所覆盖的画面相同的想法。</string>
+    <string name="tutorial_map_setting_center_offset_car_title">Map center offset (car)</string>
+    <string name="tutorial_map_setting_center_offset_car_body">How far down the screen the map is anchored when displayed on an Android Auto head unit. Independent from the phone\'s portrait and landscape offsets, so you can tune each surface for its viewport.</string>
     <string name="tutorial_map_setting_poi_opacity_title">位置图标不透明度</string>
     <string name="tutorial_map_setting_poi_opacity_body">淡出附近的图标以便不覆盖地图。0%% 完全隐藏它们。</string>
+    <string name="tutorial_map_setting_ring_opacity_title">Range ring opacity</string>
+    <string name="tutorial_map_setting_ring_opacity_body">Fade the distance rings around your location and their labels. Slide all the way down to hide them entirely.</string>
     <string name="tutorial_map_setting_auto_advance_toggle_title">自动推送</string>
     <string name="tutorial_map_setting_auto_advance_toggle_body">开启时，当您到达每个停止时，激活的航点会自动前进。关闭以手动步动缩放按钮上的快捷键。</string>
     <string name="tutorial_map_setting_auto_advance_threshold_title">前进距离</string>
@@ -131,7 +138,7 @@
     <string name="tutorial_menu_submenu_system_title">系统子菜单</string>
     <string name="tutorial_menu_submenu_system_body">更改语言、小组件大小、单位、屏幕行为，并重置为默认值。</string>
     <string name="tutorial_menu_submenu_help_title">帮助 &amp; 信息</string>
-    <string name="tutorial_menu_submenu_help_body">查找文档、条款与条件、更新日志，并重新播放此教程。</string>
+    <string name="tutorial_menu_submenu_help_body">Find documentation, the legal disclaimer, the changelog, and replay this tutorial.</string>
     <!-- MapFabs -->
     <string name="fab_recenter">重新居中</string>
     <string name="fab_retry_failed">重试失败项</string>
@@ -165,7 +172,9 @@
     <string name="settings_imperial">英制</string>
     <string name="settings_map_center_offset_portrait">地图中心偏移（竖屏）</string>
     <string name="settings_map_center_offset_landscape">地图中心偏移（横屏）</string>
+    <string name="settings_map_center_offset_car">Map Center Offset (Car)</string>
     <string name="settings_places_icon_opacity">地点图标不透明度</string>
+    <string name="settings_ring_opacity">Range Ring Opacity</string>
     <string name="theme_current">主题：%s</string>
     <string name="action_choose_theme">选择主题</string>
     <!-- System settings -->
@@ -286,8 +295,63 @@
     <!-- Speed readout -->
     <string name="speed_unit_kmh">公里/小时</string>
     <string name="speed_unit_mph">英里/小时</string>
+    <!-- Wind speed units (shared by phone widget + Android Auto) -->
+    <string name="wind_unit_kmh">km/h</string>
+    <string name="wind_unit_mph">mph</string>
+    <string name="wind_unit_kn">kn</string>
+    <!-- Label below the weather widget wind arrow (phone + Android Auto) -->
+    <string name="wind_label">Wind</string>
+    <!-- 16-point compass directions (wind-from direction on the car weather pane) -->
+    <string name="compass_n">N</string>
+    <string name="compass_nne">NNE</string>
+    <string name="compass_ne">NE</string>
+    <string name="compass_ene">ENE</string>
+    <string name="compass_e">E</string>
+    <string name="compass_ese">ESE</string>
+    <string name="compass_se">SE</string>
+    <string name="compass_sse">SSE</string>
+    <string name="compass_s">S</string>
+    <string name="compass_ssw">SSW</string>
+    <string name="compass_sw">SW</string>
+    <string name="compass_wsw">WSW</string>
+    <string name="compass_w">W</string>
+    <string name="compass_wnw">WNW</string>
+    <string name="compass_nw">NW</string>
+    <string name="compass_nnw">NNW</string>
     <!-- Weather widget -->
     <string name="cd_wind_direction">风向</string>
+    <string name="weather_unavailable">Weather\nUnavailable</string>
+    <string name="cd_weather_unavailable">Weather unavailable</string>
+    <!-- WMO weather interpretation codes (Open-Meteo weather_code) -->
+    <string name="wmo_0">Clear sky</string>
+    <string name="wmo_1">Mainly clear</string>
+    <string name="wmo_2">Partly cloudy</string>
+    <string name="wmo_3">Overcast</string>
+    <string name="wmo_45">Fog</string>
+    <string name="wmo_48">Depositing rime fog</string>
+    <string name="wmo_51">Light drizzle</string>
+    <string name="wmo_53">Moderate drizzle</string>
+    <string name="wmo_55">Dense drizzle</string>
+    <string name="wmo_56">Light freezing drizzle</string>
+    <string name="wmo_57">Dense freezing drizzle</string>
+    <string name="wmo_61">Slight rain</string>
+    <string name="wmo_63">Moderate rain</string>
+    <string name="wmo_65">Heavy rain</string>
+    <string name="wmo_66">Light freezing rain</string>
+    <string name="wmo_67">Heavy freezing rain</string>
+    <string name="wmo_71">Slight snow</string>
+    <string name="wmo_73">Moderate snow</string>
+    <string name="wmo_75">Heavy snow</string>
+    <string name="wmo_77">Snow grains</string>
+    <string name="wmo_80">Slight rain showers</string>
+    <string name="wmo_81">Moderate rain showers</string>
+    <string name="wmo_82">Violent rain showers</string>
+    <string name="wmo_85">Slight snow showers</string>
+    <string name="wmo_86">Heavy snow showers</string>
+    <string name="wmo_95">Thunderstorm</string>
+    <string name="wmo_96">Thunderstorm with slight hail</string>
+    <string name="wmo_99">Thunderstorm with heavy hail</string>
+    <string name="wmo_unknown">Unknown</string>
     <!-- POI category labels -->
     <string name="poi_gas_station">加油站</string>
     <string name="poi_ev_charging">电动车充电</string>
@@ -351,4 +415,40 @@
     <string name="theme_import_error_missing_layers">样式缺少必需的“layers”字段。</string>
     <string name="theme_import_error_missing_sources">样式缺少必需的“sources”字段。</string>
     <string name="theme_import_error_generic">导入失败。</string>
+    <!-- Android Auto (car) UI -->
+    <string name="car_home_title">RoadTripRadar</string>
+    <string name="car_action_play">Play</string>
+    <string name="car_action_pause">Pause</string>
+    <string name="car_action_settings">Settings</string>
+    <string name="car_action_pois">Places</string>
+    <string name="car_action_menu">Menu</string>
+    <string name="car_action_recenter">Recenter</string>
+    <string name="car_poi_title">Places</string>
+    <string name="car_poi_utilities_title">Places · More</string>
+    <string name="car_poi_status">Status</string>
+    <string name="car_poi_max_reached">(max 5)</string>
+    <string name="car_poi_search">Search area</string>
+    <string name="car_poi_clear">Clear</string>
+    <string name="car_poi_retry">Retry failed</string>
+    <string name="car_poi_loading">Loading… (%1$d found)</string>
+    <string name="car_poi_failed">Some areas failed (%1$d found)</string>
+    <string name="car_poi_ready">Ready (%1$d found)</string>
+    <string name="car_poi_no_map">Open the map on your phone first</string>
+    <string name="car_poi_idle">Idle (%1$d found)</string>
+    <string name="car_search_title">Search</string>
+    <string name="car_search_hint">Search for a place</string>
+    <string name="car_search_no_results">No results</string>
+    <string name="car_search_add_start">Add as start</string>
+    <string name="car_search_add_before_active">Add before active</string>
+    <string name="car_search_add_end">Add to end</string>
+    <string name="car_search_replace_active">Replace active</string>
+    <string name="car_settings_title">Settings</string>
+    <string name="car_settings_metric">Metric units</string>
+    <string name="car_settings_wind_unit">Wind unit</string>
+    <string name="car_settings_temp_unit">Temperature unit</string>
+    <string name="car_settings_keep_screen_on">Keep screen on</string>
+    <string name="car_settings_auto_advance">Auto-advance waypoints</string>
+    <string name="car_settings_threshold">Auto-advance distance</string>
+    <string name="car_terms_not_accepted">Disclaimer not accepted</string>
+    <string name="car_terms_message">Please open RoadTripRadar on your phone and accept the Legal Disclaimer before using it on the car.</string>
 </resources>
