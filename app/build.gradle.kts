@@ -24,8 +24,8 @@ android {
         applicationId = "ca.voiditswarranty.roadtripradar"
         minSdk = 26
         targetSdk = 36
-        versionCode = 32
-        versionName = "1.15.0"
+        versionCode = 33
+        versionName = "1.16.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("boolean", "ANDROID_AUTO", androidAuto.toString())

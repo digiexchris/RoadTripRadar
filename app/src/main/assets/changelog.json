@@ -1,8 +1,8 @@
 {
   "releases": [
     {
-      "versionName": "next",
-      "versionCode": 99,
+      "versionName": "1.16.0",
+      "versionCode": 33,
       "showInApp": true,
       "items": [
         "Renamed the first-launch \"Terms & Conditions\" to \"Legal Disclaimer\" and moved the safety notice out of it into its own popup that appears right after you accept, with an OK button and a \"Don't Show Again\" option. The safety notice is also available from Help & Info.",
@@ -13,7 +13,7 @@
         "The temperature trend on the weather widget now shows the upcoming change over the next hour (forecast vs. now) instead of the change over the past hour.",
         "Weather card: removed the wind icon, added a 'Wind' label below the arrow, and slightly reduced the arrow size for a cleaner look.",
         "Fixed the dashed planned-route segments between waypoints sometimes not being drawn.",
-        "Added a Range Ring Opacity slider under Menu → Map. Fade the distance rings and their labels, or slide it to 0% to hide them entirely.",
+        "Added a Range Ring Opacity slider under Menu \u2192 Map. Fade the distance rings and their labels, or slide it to 0% to hide them entirely.",
         "Added a \"Support The Project\" button at the bottom of the menu."
       ]
     },
