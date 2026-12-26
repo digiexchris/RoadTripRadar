@@ -180,6 +180,28 @@ fun MapDrawerSettingsContent(
             )
         }
 
+        Column(
+            modifier = Modifier.tutorialAnchor(TutorialAnchors.MAP_SETTING_RING_OPACITY),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(stringResource(R.string.settings_ring_opacity), style = MaterialTheme.typography.titleSmall)
+                Text(
+                    "${(vm.ringOpacity * 100).toInt()}%",
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+            GloveFriendlySlider(
+                value = vm.ringOpacity,
+                onValueChange = { vm.updateRingOpacity(it) },
+                onValueChangeFinished = { vm.saveRingOpacity() },
+                valueRange = 0f..1f,
+            )
+        }
+
         Row(
             modifier = Modifier
                 .fillMaxWidth()

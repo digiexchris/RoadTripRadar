@@ -31,8 +31,8 @@ class TutorialModelsTest {
     }
 
     @Test
-    fun mapSettingsTutorialSteps_has8Steps() {
-        assertEquals(8, MAP_SETTINGS_TUTORIAL_STEPS.size)
+    fun mapSettingsTutorialSteps_has9Steps() {
+        assertEquals(9, MAP_SETTINGS_TUTORIAL_STEPS.size)
     }
 
     // -------- stepsFor dispatcher --------

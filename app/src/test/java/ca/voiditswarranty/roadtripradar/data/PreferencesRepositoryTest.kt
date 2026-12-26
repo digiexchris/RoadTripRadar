@@ -653,6 +653,19 @@ class PreferencesRepositoryTest {
         assertNull(repo.activeWaypointId)
     }
 
+    // -------- ringOpacity --------
+
+    @Test
+    fun ringOpacity_defaultMatchesPrefsDefault() {
+        assertEquals(PrefsDefaults.RING_OPACITY, repo.ringOpacity, 0.0f)
+    }
+
+    @Test
+    fun ringOpacity_roundTrips() {
+        repo.ringOpacity = 0.25f
+        assertEquals(0.25f, repo.ringOpacity, 0.0f)
+    }
+
     // -------- resetToDefaults --------
 
     @Test
@@ -673,6 +686,7 @@ class PreferencesRepositoryTest {
         repo.windSpeedUnit = WindSpeedUnit.MPH
         repo.temperatureUnit = TemperatureUnit.FAHRENHEIT
         repo.poiIconOpacity = 0.1f
+        repo.ringOpacity = 0.1f
         repo.keepScreenOn = false
         repo.autostartPoiLoadingOnLaunch = false
         repo.useGps = false
@@ -700,6 +714,7 @@ class PreferencesRepositoryTest {
         assertEquals(WindSpeedUnit.valueOf(PrefsDefaults.WIND_SPEED_UNIT), repo.windSpeedUnit)
         assertEquals(TemperatureUnit.valueOf(PrefsDefaults.TEMPERATURE_UNIT), repo.temperatureUnit)
         assertEquals(PrefsDefaults.POI_ICON_OPACITY, repo.poiIconOpacity, 0.0f)
+        assertEquals(PrefsDefaults.RING_OPACITY, repo.ringOpacity, 0.0f)
         assertEquals(PrefsDefaults.KEEP_SCREEN_ON, repo.keepScreenOn)
         assertEquals(PrefsDefaults.AUTOSTART_POI_LOADING_ON_LAUNCH, repo.autostartPoiLoadingOnLaunch)
         assertEquals(PrefsDefaults.USE_GPS, repo.useGps)

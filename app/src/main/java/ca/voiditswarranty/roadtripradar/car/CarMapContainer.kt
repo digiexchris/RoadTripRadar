@@ -22,6 +22,7 @@ import ca.voiditswarranty.roadtripradar.model.RadarRingsData
 import ca.voiditswarranty.roadtripradar.model.WeatherMode
 import ca.voiditswarranty.roadtripradar.model.buildRadarRingsData
 import ca.voiditswarranty.roadtripradar.model.ringDistancesForZoom
+import ca.voiditswarranty.roadtripradar.model.ringLabelOpacity
 import ca.voiditswarranty.roadtripradar.viewmodel.MapViewModel
 import kotlinx.serialization.json.jsonPrimitive
 import org.maplibre.android.MapLibre
@@ -475,7 +476,7 @@ class CarMapContainer(
             LineLayer(RANGE_RINGS_LAYER_ID, RANGE_RINGS_SOURCE_ID).withProperties(
                 lineColor(carRingColor(isDark)),
                 lineWidth(RANGE_RING_WIDTH),
-                lineOpacity(RANGE_RING_OPACITY),
+                lineOpacity(vm.ringOpacity),
                 lineCap("round"),
                 lineJoin("round"),
                 lineDasharray(RANGE_RING_DASH),
@@ -604,6 +605,7 @@ class CarMapContainer(
         reconcileAnimation()
         updateRadar(style)
         updateRangeRings(style)
+        applyRingOpacity(style)
         updateRoute(style)
         updateWaypointMarkers(style)
         updatePuck(style)
@@ -751,6 +753,17 @@ class CarMapContainer(
     }
 
     /**
+     * Apply the user's ring-opacity setting to the ring lines and their labels. Separate from
+     * [updateRangeRings] because that returns early when the geometry is unchanged, which is the
+     * usual case when the phone's slider moves.
+     */
+    private fun applyRingOpacity(style: Style) {
+        (style.getLayer(RANGE_RINGS_LAYER_ID) as? LineLayer)
+            ?.setProperties(lineOpacity(vm.ringOpacity))
+        rangeRingLabels?.alpha = ringLabelOpacity(vm.ringOpacity)
+    }
+
+    /**
      * Re-project each ring's 12-o'clock label point to screen pixels and hand the list to the
      * TextView overlay. Called on every camera move (the label points on the ring don't change
      * when the user pans, but their screen positions do), and on visible-area changes (the
@@ -892,13 +905,13 @@ class CarMapContainer(
         private const val WAYPOINT_ACTIVE_BG_LAYER_ID = "car-waypoint-active-bg-layer"
         private const val WAYPOINT_ACTIVE_HIT_LAYER_ID = "car-waypoint-active-hit-layer"
         private const val WAYPOINT_ACTIVE_LABEL_LAYER_ID = "car-waypoint-active-label-layer"
-        // Range rings (mirrors the phone's ui/MapLayers.RadarRingsLayers). Line width/opacity/
-        // dash are fixed; color is theme-aware — set per-load by setupOverlays via
-        // carRingColor(isDark), re-derived on each style change in reloadStyleIfNeeded.
+        // Range rings (mirrors the phone's ui/MapLayers.RadarRingsLayers). Line width/dash
+        // are fixed; opacity is the user's setting (see applyRingOpacity); color is theme-aware —
+        // set per-load by setupOverlays via carRingColor(isDark), re-derived on each style change
+        // in reloadStyleIfNeeded.
         private const val RANGE_RINGS_SOURCE_ID = "car-range-rings"
         private const val RANGE_RINGS_LAYER_ID = "car-range-rings-layer"
         private const val RANGE_RING_WIDTH = 3.5f
-        private const val RANGE_RING_OPACITY = 0.7f
         private val RANGE_RING_DASH = arrayOf(4f, 3f)
         private const val EMPTY_FEATURE_COLLECTION = """{"type":"FeatureCollection","features":[]}"""
     }

@@ -18,6 +18,7 @@ import ca.voiditswarranty.roadtripradar.data.inactiveRouteLegs
 import ca.voiditswarranty.roadtripradar.model.POI_CATEGORIES
 import ca.voiditswarranty.roadtripradar.model.PoiViewportChunks
 import ca.voiditswarranty.roadtripradar.model.RadarRingsData
+import ca.voiditswarranty.roadtripradar.model.ringLabelOpacity
 import ca.voiditswarranty.roadtripradar.viewmodel.MapViewModel
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -87,6 +88,7 @@ fun WeatherRadarLayers(
 fun RadarRingsLayers(
     radarData: RadarRingsData,
     isDarkStyle: Boolean,
+    ringOpacity: Float,
 ) {
     val ringsSource = rememberGeoJsonSource(
         data = GeoJsonData.Features(radarData.ringsFeatures)
@@ -103,7 +105,7 @@ fun RadarRingsLayers(
         source = ringsSource,
         color = const(ringColor),
         width = const(3.5.dp),
-        opacity = const(0.7f),
+        opacity = const(ringOpacity),
         dasharray = const(listOf(4, 3)),
     )
 
@@ -115,6 +117,7 @@ fun RadarRingsLayers(
         textColor = const(ringColor),
         textHaloColor = const(haloColor),
         textHaloWidth = const(3.dp),
+        textOpacity = const(ringLabelOpacity(ringOpacity)),
         textSize = const(1.2f.em),
         textRotationAlignment = const(TextRotationAlignment.Viewport),
         textAllowOverlap = const(true),

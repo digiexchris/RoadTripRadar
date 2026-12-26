@@ -142,6 +142,28 @@ class ModelsTest {
         assertEquals("100.7", 100.7.cleanString())
     }
 
+    // -------- ringLabelOpacity --------
+
+    @Test
+    fun ringLabelOpacity_zero_hidesLabels() {
+        assertEquals(0f, ringLabelOpacity(0f), 0f)
+    }
+
+    @Test
+    fun ringLabelOpacity_atDefault_isFullyOpaque() {
+        assertEquals(1f, ringLabelOpacity(PrefsDefaults.RING_OPACITY), 0f)
+    }
+
+    @Test
+    fun ringLabelOpacity_belowDefault_fadesProportionally() {
+        assertEquals(0.5f, ringLabelOpacity(PrefsDefaults.RING_OPACITY / 2f), 1e-6f)
+    }
+
+    @Test
+    fun ringLabelOpacity_aboveDefault_staysFullyOpaque() {
+        assertEquals(1f, ringLabelOpacity(1f), 0f)
+    }
+
     // -------- buildRadarRingsData --------
 
     private val ottawa = Position(latitude = 45.4, longitude = -75.7)

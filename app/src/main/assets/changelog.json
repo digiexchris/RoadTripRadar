@@ -15,7 +15,8 @@
         "The Android Auto screen now shows your live map on the car display — base map, weather radar, your route line, and your location — with pan and pinch-to-zoom and automatic day/night styling.",
         "On Android Auto, weather now appears as a compact card on the map (temperature, trend, wind direction arrow, and wind speed) instead of a text list — matching the phone, and freezing to a static reading while driving.",
         "Weather card: removed the wind icon, added a 'Wind' label below the arrow, and slightly reduced the arrow size for a cleaner look.",
-        "Route line on Android Auto now matches the phone (bright green), and waypoint circles + numbers now render on the car map. Fixed a regression on the phone where the dashed planned-route segments between waypoints were missing."
+        "Route line on Android Auto now matches the phone (bright green), and waypoint circles + numbers now render on the car map. Fixed a regression on the phone where the dashed planned-route segments between waypoints were missing.",
+        "Added a Range Ring Opacity slider under Menu → Map. Fade the distance rings and their labels, or slide it to 0% to hide them entirely. Applies to both the phone and Android Auto."
       ]
     },
     {
